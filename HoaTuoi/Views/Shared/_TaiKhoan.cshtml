@@ -1,0 +1,32 @@
+﻿@{
+    // Quy ước Session (TV1 gán khi đăng nhập, TV3 gán giỏ hàng):
+    //   Session["TenKH"]   : string - tên khách đã đăng nhập
+    //   Session["VaiTro"]  : string - "Admin" hoặc "KhachHang"
+    //   Session["GioHang"] : List<...> - giỏ hàng (kiểu gì cũng được, chỉ cần là List)
+    string ten = Session["TenKH"] as string;
+    bool laAdmin = (Session["VaiTro"] as string) == "Admin";
+    var gio = Session["GioHang"] as System.Collections.ICollection;
+    int soLuong = gio == null ? 0 : gio.Count;
+}
+
+<div class="account">
+    <a class="cart" href="@Url.Action("Index", "GioHang")">
+        Giỏ hàng <span class="badge">@soLuong</span>
+    </a>
+
+    @if (ten != null)
+    {
+        <span class="hello">Chào, @ten</span>
+        if (laAdmin)
+        {
+            <a href="@Url.Action("Index", "QuanTriHoa")">Quản trị</a>
+        }
+        <a href="@Url.Action("DangXuat", "TaiKhoan")">Thoát</a>
+    }
+    else
+    {
+        <a href="@Url.Action("DangNhap", "TaiKhoan")">Đăng nhập</a>
+        <a href="@Url.Action("DangKy", "TaiKhoan")">Đăng ký</a>
+    }
+</div>
+

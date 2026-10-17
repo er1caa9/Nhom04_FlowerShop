@@ -1,0 +1,21 @@
+﻿@model HoaTuoi.Models.LoaiHoa
+
+<div class="form-box">
+    <h2>Sửa loại hoa</h2>
+
+    @using (Html.BeginForm("Edit", "LoaiHoa", FormMethod.Post))
+    {
+        @Html.ValidationSummary(true)
+        @Html.HiddenFor(m => m.MaLoai)
+
+        <div class="field">
+            <label for="TenLoai">Tên loại hoa</label>
+            @Html.TextBoxFor(m => m.TenLoai)
+            @Html.ValidationMessageFor(m => m.TenLoai)
+        </div>
+
+        <button type="submit" class="btn">Cập nhật</button>
+        @Html.ActionLink("Quay lại", "Index")
+    }
+</div>
+

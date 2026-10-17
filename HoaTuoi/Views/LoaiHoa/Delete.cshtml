@@ -1,0 +1,13 @@
+﻿@model HoaTuoi.Models.LoaiHoa
+
+<div class="form-box">
+    <h2>Xóa loại hoa</h2>
+    <p>Bạn có chắc muốn xóa loại hoa <strong>@Model.TenLoai</strong>?</p>
+
+    @using (Html.BeginForm("Delete", "LoaiHoa", FormMethod.Post))
+    {
+        @Html.Hidden("id", Model.MaLoai)
+        <button type="submit" class="btn">Xóa</button>
+        @Html.ActionLink("Hủy", "Index")
+    }
+</div>

@@ -1,0 +1,35 @@
+﻿@model HoaTuoi.Models.DangNhapViewModel
+
+<div class="form-box">
+    <h2>Đăng nhập</h2>
+
+    @if (TempData["ThongBao"] != null)
+    {
+        <div class="thongbao">@TempData["ThongBao"]</div>
+    }
+
+    @using (Html.BeginForm("DangNhap", "TaiKhoan", FormMethod.Post))
+    {
+        @Html.Hidden("returnUrl", (string)ViewBag.ReturnUrl)
+        @Html.ValidationSummary(true)
+
+        <div class="field">
+            @Html.LabelFor(m => m.Email)
+            @Html.TextBoxFor(m => m.Email)
+            @Html.ValidationMessageFor(m => m.Email)
+        </div>
+
+        <div class="field">
+            @Html.LabelFor(m => m.MatKhau)
+            @Html.PasswordFor(m => m.MatKhau)
+            @Html.ValidationMessageFor(m => m.MatKhau)
+        </div>
+
+        <button type="submit" class="btn">Đăng nhập</button>
+        <p>Chưa có tài khoản? @Html.ActionLink("Đăng ký", "DangKy")</p>
+    }
+</div>
+
+@section scripts {
+    @Scripts.Render("~/bundles/jquery", "~/bundles/jqueryval")
+}

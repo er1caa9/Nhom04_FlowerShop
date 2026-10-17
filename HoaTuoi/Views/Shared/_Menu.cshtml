@@ -1,0 +1,21 @@
+﻿@{
+    string ctrl = ViewContext.RouteData.Values["controller"].ToString();
+    string act = ViewContext.RouteData.Values["action"].ToString();
+}
+
+<ul class="menu">
+    <li class="@(ctrl == "Home" && act == "Index" ? "active" : "")">
+        @Html.ActionLink("Trang chủ", "Index", "Home")
+    </li>
+    <li class="@(ctrl == "Hoa" ? "active" : "")">
+        @Html.ActionLink("Cửa hàng", "Index", "Hoa")
+    </li>
+    <li class="@(ctrl == "Home" && act == "About" ? "active" : "")">
+        @Html.ActionLink("Giới thiệu", "About", "Home")
+    </li>
+    <li class="@(ctrl == "Home" && act == "Contact" ? "active" : "")">
+        @Html.ActionLink("Liên hệ", "Contact", "Home")
+    </li>
+</ul>
+
+

@@ -1,0 +1,38 @@
+﻿@model IEnumerable<HoaTuoi.Models.LoaiHoa>
+
+<h2>Quản lý loại hoa</h2>
+
+@if (TempData["ThongBao"] != null)
+{
+    <div class="thongbao">@TempData["ThongBao"]</div>
+}
+@if (TempData["Loi"] != null)
+{
+    <div class="loi">@TempData["Loi"]</div>
+}
+
+<p><a class="btn" href="@Url.Action("Create")">+ Thêm loại hoa</a></p>
+
+<table class="bang">
+    <thead>
+        <tr>
+            <th style="width:80px">Mã</th>
+            <th>Tên loại hoa</th>
+            <th style="width:160px">Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.MaLoai</td>
+                <td>@item.TenLoai</td>
+                <td>
+                    @Html.ActionLink("Sửa", "Edit", new { id = item.MaLoai }) |
+                    @Html.ActionLink("Xóa", "Delete", new { id = item.MaLoai })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

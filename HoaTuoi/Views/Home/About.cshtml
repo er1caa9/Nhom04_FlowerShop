@@ -1,0 +1,116 @@
+﻿@section styles {
+    <style>
+        .about-hero {
+            background: var(--hong-nhat);
+            border-radius: 8px;
+            padding: 36px 24px;
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+            .about-hero h1 {
+                margin: 0 0 8px;
+                color: var(--hong);
+            }
+
+            .about-hero p {
+                margin: 0;
+                max-width: 720px;
+                margin: 0 auto;
+            }
+
+        .about h2 {
+            color: var(--xanh);
+            margin-top: 32px;
+        }
+
+        .about-cols {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .about-col {
+            flex: 1;
+            min-width: 220px;
+            border: 1px solid var(--vien);
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+            .about-col h3 {
+                margin-top: 0;
+                color: var(--hong);
+            }
+
+        .about-steps {
+            padding-left: 20px;
+        }
+
+            .about-steps li {
+                margin-bottom: 6px;
+            }
+
+        .about-cta {
+            text-align: center;
+            margin-top: 32px;
+        }
+    </style>
+}
+
+<div class="about">
+
+    <div class="about-hero">
+        <h1>Về Chúng Tôi</h1>
+        <p>
+            Hoa Tươi Ban Mai là cửa hàng hoa tươi trực tuyến, nơi bạn chọn hoa, viết lời nhắn
+            và để chúng tôi mang món quà đến đúng người, đúng lúc.
+        </p>
+    </div>
+
+    <h2>Câu chuyện của chúng tôi</h2>
+    <p>
+        Mỗi bó hoa là một lời nhắn gửi: chúc mừng sinh nhật, cảm ơn, xin lỗi hay đơn giản là
+        "hôm nay mình nhớ bạn". HoaTuoiLTT ra đời với mong muốn việc tặng hoa trở nên dễ dàng,
+        nhanh chóng và đáng tin cậy hơn, chỉ cần vài thao tác trên website.
+    </p>
+    <p>
+        Chúng tôi chọn hoa tươi mỗi ngày, cắm và gói thủ công, kèm thiệp viết tay theo lời nhắn
+        của bạn để mỗi món quà đều mang dấu ấn riêng.
+    </p>
+
+    <h2>Vì sao chọn Hoa Tươi Ban Mai</h2>
+    <div class="about-cols">
+        <div class="about-col">
+            <h3>Hoa luôn tươi</h3>
+            <p>Hoa được chọn và chuẩn bị trong ngày, đảm bảo tươi khi đến tay người nhận.</p>
+        </div>
+        <div class="about-col">
+            <h3>Giao đúng hẹn</h3>
+            <p>Hỗ trợ giao hoa trong ngày khu vực nội thành, có xác nhận đơn rõ ràng.</p>
+        </div>
+        <div class="about-col">
+            <h3>Gửi trọn tâm ý</h3>
+            <p>Bạn có thể ghi lời nhắn riêng cho từng đơn hàng, chúng tôi sẽ viết lên thiệp đi kèm.</p>
+        </div>
+    </div>
+
+    <h2>Các dòng hoa tại cửa hàng</h2>
+    <p>
+        Từ hoa hồng, hoa hướng dương, hoa lan cho đến các bó hoa sinh nhật, HoaTuoiLTT có sản phẩm
+        cho nhiều dịp: sinh nhật, kỷ niệm, khai trương, chúc mừng và thăm hỏi.
+    </p>
+
+    <h2>Đặt hoa chỉ trong 4 bước</h2>
+    <ol class="about-steps">
+        <li>Chọn hoa ưng ý trong mục <strong>Cửa hàng</strong>.</li>
+        <li>Thêm vào giỏ hàng và kiểm tra lại số lượng.</li>
+        <li>Nhập địa chỉ giao hàng và lời nhắn muốn gửi.</li>
+        <li>Xác nhận đơn, cửa hàng sẽ duyệt và giao hoa cho bạn.</li>
+    </ol>
+
+    <div class="about-cta">
+        <a class="btn" href="@Url.Action("Index", "Hoa")">Xem hoa ngay</a>
+    </div>
+
+</div>

@@ -1,0 +1,327 @@
+﻿/* ===== Biến màu: đổi 1 chỗ, cả site đổi theo ===== */
+:root {
+    --hong: #d6336c;
+    --hong-nhat: #fff0f5;
+    --xanh: #2f6f4f;
+    --chu: #333;
+    --vien: #eadde2;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--chu);
+    background: #fff;
+    line-height: 1.5;
+}
+
+a {
+    color: var(--hong);
+    text-decoration: none;
+}
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* ===== Thanh trên cùng ===== */
+.topbar {
+    background: var(--xanh);
+    color: #fff;
+    text-align: center;
+    font-size: 13px;
+    padding: 6px 10px;
+}
+
+/* ===== Header ===== */
+.site-header {
+    border-bottom: 1px solid var(--vien);
+    background: #fff;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-top: 14px;
+    padding-bottom: 14px;
+}
+
+.brand {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--hong);
+}
+
+    .brand:hover {
+        text-decoration: none;
+    }
+
+.brand-mark {
+    margin-right: 4px;
+}
+
+.search {
+    display: flex;
+    flex: 1;
+    max-width: 360px;
+}
+
+    .search input {
+        flex: 1;
+        padding: 8px 12px;
+        border: 1px solid var(--vien);
+        border-radius: 20px 0 0 20px;
+        outline: none;
+    }
+
+    .search button {
+        padding: 8px 16px;
+        border: 0;
+        background: var(--hong);
+        color: #fff;
+        border-radius: 0 20px 20px 0;
+        cursor: pointer;
+    }
+
+.account {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14px;
+}
+
+.hello {
+    color: var(--xanh);
+    font-weight: 600;
+}
+
+.badge {
+    display: inline-block;
+    min-width: 20px;
+    padding: 0 6px;
+    background: var(--hong);
+    color: #fff;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 12px;
+}
+
+/* ===== Menu ===== */
+.main-nav {
+    background: var(--hong-nhat);
+}
+
+.menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+    .menu li a {
+        display: block;
+        padding: 12px 20px;
+        color: var(--chu);
+        font-weight: 600;
+    }
+
+        .menu li a:hover {
+            color: var(--hong);
+            text-decoration: none;
+        }
+
+    .menu li.active a {
+        color: var(--hong);
+        border-bottom: 3px solid var(--hong);
+    }
+
+/* ===== Nội dung ===== */
+.content {
+    padding-top: 24px;
+    padding-bottom: 40px;
+    min-height: 55vh;
+}
+
+/* ===== Footer ===== */
+.site-footer {
+    background: #2b2b2b;
+    color: #ddd;
+    margin-top: 20px;
+}
+
+    .site-footer a {
+        color: #f4a8c3;
+    }
+
+.footer-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding-top: 28px;
+    padding-bottom: 12px;
+}
+
+    .footer-grid > div {
+        flex: 1;
+        min-width: 200px;
+    }
+
+    .footer-grid h4 {
+        margin: 0 0 8px;
+        color: #fff;
+    }
+
+    .footer-grid p {
+        margin: 4px 0;
+        font-size: 14px;
+    }
+
+.copyright {
+    text-align: center;
+    font-size: 13px;
+    padding: 12px;
+    border-top: 1px solid #444;
+}
+
+/* ===== Card sản phẩm dùng chung (TV2 có thể dùng lại) ===== */
+.grid-hoa {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card-hoa {
+    width: calc(25% - 15px);
+    min-width: 200px;
+    border: 1px solid var(--vien);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+}
+
+    .card-hoa img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .card-hoa .info {
+        padding: 10px 12px;
+    }
+
+    .card-hoa .gia {
+        color: var(--hong);
+        font-weight: 700;
+    }
+
+/* ===== Form đăng nhập / đăng ký ===== */
+.form-box {
+    max-width: 440px;
+    margin: 10px auto;
+    padding: 24px;
+    border: 1px solid var(--vien);
+    border-radius: 8px;
+    background: #fff;
+}
+
+    .form-box h2 {
+        margin-top: 0;
+        color: var(--hong);
+    }
+
+    .form-box .field {
+        margin-bottom: 14px;
+    }
+
+    .form-box label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 4px;
+    }
+
+    .form-box input[type=text],
+    .form-box input[type=email],
+    .form-box input[type=password] {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1px solid var(--vien);
+        border-radius: 4px;
+    }
+
+.btn {
+    display: inline-block;
+    padding: 9px 20px;
+    border: 0;
+    border-radius: 4px;
+    background: var(--hong);
+    color: #fff;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+    .btn:hover {
+        opacity: .9;
+        text-decoration: none;
+    }
+
+.field-validation-error,
+.validation-summary-errors {
+    color: #c0392b;
+    font-size: 13px;
+}
+
+    .validation-summary-errors ul {
+        margin: 0 0 10px;
+        padding-left: 18px;
+    }
+
+.thongbao {
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    border-radius: 4px;
+    background: #e8f5ee;
+    color: var(--xanh);
+}
+
+.loi {
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    border-radius: 4px;
+    background: #fdecea;
+    color: #c0392b;
+}
+
+/* ===== Bảng danh sách (dùng cho trang quản trị) ===== */
+.bang {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .bang th, .bang td {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--vien);
+        text-align: left;
+    }
+
+    .bang th {
+        background: var(--hong-nhat);
+    }
+
+    .bang tr:hover td {
+        background: #fafafa;
+    }

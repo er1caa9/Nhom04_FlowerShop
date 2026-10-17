@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="33e8cb4113f74c9ca9ea95c309e0c66c" Name="Diagram1">
+        <EntityTypeShape EntityType="HoaTuoiDBModel.ChiTietDonHang" Width="1.5" PointX="5.25" PointY="1.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="HoaTuoiDBModel.DonHang" Width="1.5" PointX="3" PointY="6.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="HoaTuoiDBModel.Hoa" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="HoaTuoiDBModel.KhachHang" Width="1.5" PointX="0.75" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="HoaTuoiDBModel.LoaiHoa" Width="1.5" PointX="0.75" PointY="1.375" IsExpanded="true" />
+        <AssociationConnector Association="HoaTuoiDBModel.FK__ChiTietDo__MaHoa__59063A47" ManuallyRouted="false" />
+        <AssociationConnector Association="HoaTuoiDBModel.FK__ChiTietDon__MaDH__5812160E" ManuallyRouted="false" />
+        <AssociationConnector Association="HoaTuoiDBModel.FK__DonHang__MaKH__534D60F1" ManuallyRouted="false" />
+        <AssociationConnector Association="HoaTuoiDBModel.FK__Hoa__MaLoai__4CA06362" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

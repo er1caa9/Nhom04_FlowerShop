@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title - Hoa Tươi Ban Mai</title>
+    <link href="~/Content/hoa.css" rel="stylesheet" />
+    @RenderSection("styles", required: false)
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="@Url.Action("Index", "Home")">
+                <span class="brand-mark">✿</span> Hoa Tươi Ban Mai
+            </a>
+
+            @using (Html.BeginForm("Index", "Hoa", FormMethod.Get, new { @class = "search" }))
+            {
+                <input type="text" name="tuKhoa" placeholder="Tìm hoa theo tên..." />
+                <button type="submit">Tìm</button>
+            }
+
+            @Html.Partial("_TaiKhoan")
+        </div>
+
+        <nav class="main-nav">
+            <div class="container">
+                @Html.Partial("_Menu")
+            </div>
+        </nav>
+    </header>
+
+    <main class="container content">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <h4>Hoa Tươi Ban Mai</h4>
+                <p>Gói bình minh trong từng đóa hoa</p>
+            </div>
+            <div>
+                <h4>Liên hệ</h4>
+                <p>Địa chỉ:140 Lê Trọng Tấn Phường Tây Thạnh TP. Hồ Chí Minh</p>
+                <p>Điện thoại: 090123456</p>
+            </div>
+            <div>
+                <h4>Liên kết</h4>
+                <p><a href="@Url.Action("Index", "Hoa")">Cửa hàng</a></p>
+                <p><a href="@Url.Action("Contact", "Home")">Liên hệ</a></p>
+            </div>
+        </div>
+        <div class="copyright">&copy; @DateTime.Now.Year Hoa Tươi Ban Mai - Đồ Án Nhóm 4 - Trường Đại Học Công Thương TP.HCM</div>
+    </footer>
+
+    @RenderSection("scripts", required: false)
+</body>
+</html>

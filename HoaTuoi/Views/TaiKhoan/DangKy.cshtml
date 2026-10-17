@@ -1,0 +1,53 @@
+﻿@model HoaTuoi.Models.DangKyViewModel
+
+<div class="form-box">
+    <h2>Đăng ký tài khoản</h2>
+
+    @using (Html.BeginForm("DangKy", "TaiKhoan", FormMethod.Post))
+    {
+        @Html.ValidationSummary(true)
+
+        <div class="field">
+            @Html.LabelFor(m => m.TenKH)
+            @Html.TextBoxFor(m => m.TenKH)
+            @Html.ValidationMessageFor(m => m.TenKH)
+        </div>
+
+        <div class="field">
+            @Html.LabelFor(m => m.Email)
+            @Html.TextBoxFor(m => m.Email)
+            @Html.ValidationMessageFor(m => m.Email)
+        </div>
+
+        <div class="field">
+            @Html.LabelFor(m => m.MatKhau)
+            @Html.PasswordFor(m => m.MatKhau)
+            @Html.ValidationMessageFor(m => m.MatKhau)
+        </div>
+
+        <div class="field">
+            @Html.LabelFor(m => m.NhapLaiMatKhau)
+            @Html.PasswordFor(m => m.NhapLaiMatKhau)
+            @Html.ValidationMessageFor(m => m.NhapLaiMatKhau)
+        </div>
+
+        <div class="field">
+            @Html.LabelFor(m => m.SDT)
+            @Html.TextBoxFor(m => m.SDT)
+            @Html.ValidationMessageFor(m => m.SDT)
+        </div>
+
+        <div class="field">
+            @Html.LabelFor(m => m.DiaChi)
+            @Html.TextBoxFor(m => m.DiaChi)
+            @Html.ValidationMessageFor(m => m.DiaChi)
+        </div>
+
+        <button type="submit" class="btn">Đăng ký</button>
+        <p>Đã có tài khoản? @Html.ActionLink("Đăng nhập", "DangNhap")</p>
+    }
+</div>
+
+@section scripts {
+    @Scripts.Render("~/bundles/jquery", "~/bundles/jqueryval")
+}
