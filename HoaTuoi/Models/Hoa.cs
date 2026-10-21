@@ -17,7 +17,7 @@ namespace HoaTuoi.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public Hoa()
         {
-            this.ChiTietDonHangs = new HashSet<ChiTietDonHang>();
+            this.ChiTietDonHang = new HashSet<ChiTietDonHang>();
         }
     
         public int MaHoa { get; set; }
@@ -28,7 +28,7 @@ namespace HoaTuoi.Models
         public int MaLoai { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<ChiTietDonHang> ChiTietDonHangs { get; set; }
+        public virtual ICollection<ChiTietDonHang> ChiTietDonHang { get; set; }
         public virtual LoaiHoa LoaiHoa { get; set; }
     }
 }

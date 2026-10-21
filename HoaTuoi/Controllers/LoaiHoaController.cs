@@ -18,7 +18,7 @@ namespace HoaTuoi.Controllers
         public ActionResult Index()
         {
             ViewBag.Title = "Quản lý loại hoa";
-            return View(db.LoaiHoas.OrderBy(l => l.TenLoai).ToList());
+            return View(db.LoaiHoa.OrderBy(l => l.TenLoai).ToList());
         }
 
         // ===== Thêm =====
@@ -36,14 +36,14 @@ namespace HoaTuoi.Controllers
 
             if (string.IsNullOrWhiteSpace(model.TenLoai))
                 ModelState.AddModelError("TenLoai", "Vui lòng nhập tên loại hoa");
-            else if (db.LoaiHoas.Any(l => l.TenLoai == model.TenLoai.Trim()))
+            else if (db.LoaiHoa.Any(l => l.TenLoai == model.TenLoai.Trim()))
                 ModelState.AddModelError("TenLoai", "Tên loại hoa này đã tồn tại");
 
             if (!ModelState.IsValid)
                 return View(model);
 
             model.TenLoai = model.TenLoai.Trim();
-            db.LoaiHoas.Add(model);
+            db.LoaiHoa.Add(model);
             db.SaveChanges();
 
             TempData["ThongBao"] = "Đã thêm loại hoa.";
@@ -57,7 +57,7 @@ namespace HoaTuoi.Controllers
             ViewBag.Title = "Sửa loại hoa";
             if (id == null) return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
 
-            var loai = db.LoaiHoas.Find(id);
+            var loai = db.LoaiHoa.Find(id);
             if (loai == null) return HttpNotFound();
             return View(loai);
         }
@@ -69,13 +69,13 @@ namespace HoaTuoi.Controllers
 
             if (string.IsNullOrWhiteSpace(model.TenLoai))
                 ModelState.AddModelError("TenLoai", "Vui lòng nhập tên loại hoa");
-            else if (db.LoaiHoas.Any(l => l.TenLoai == model.TenLoai.Trim() && l.MaLoai != model.MaLoai))
+            else if (db.LoaiHoa.Any(l => l.TenLoai == model.TenLoai.Trim() && l.MaLoai != model.MaLoai))
                 ModelState.AddModelError("TenLoai", "Tên loại hoa này đã tồn tại");
 
             if (!ModelState.IsValid)
                 return View(model);
 
-            var loai = db.LoaiHoas.Find(model.MaLoai);
+            var loai = db.LoaiHoa.Find(model.MaLoai);
             if (loai == null) return HttpNotFound();
 
             loai.TenLoai = model.TenLoai.Trim();
@@ -92,7 +92,7 @@ namespace HoaTuoi.Controllers
             ViewBag.Title = "Xóa loại hoa";
             if (id == null) return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
 
-            var loai = db.LoaiHoas.Find(id);
+            var loai = db.LoaiHoa.Find(id);
             if (loai == null) return HttpNotFound();
             return View(loai);
         }
@@ -100,17 +100,17 @@ namespace HoaTuoi.Controllers
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(int id)
         {
-            var loai = db.LoaiHoas.Find(id);
+            var loai = db.LoaiHoa.Find(id);
             if (loai == null) return HttpNotFound();
 
             // Không cho xóa nếu loại này còn hoa (tránh lỗi khóa ngoại)
-            if (db.Hoas.Any(h => h.MaLoai == id))
+            if (db.Hoa.Any(h => h.MaLoai == id))
             {
                 TempData["Loi"] = "Không thể xóa: loại này vẫn còn hoa.";
                 return RedirectToAction("Index");
             }
 
-            db.LoaiHoas.Remove(loai);
+            db.LoaiHoa.Remove(loai);
             db.SaveChanges();
 
             TempData["ThongBao"] = "Đã xóa loại hoa.";

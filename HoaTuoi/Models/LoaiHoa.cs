@@ -17,13 +17,13 @@ namespace HoaTuoi.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public LoaiHoa()
         {
-            this.Hoas = new HashSet<Hoa>();
+            this.Hoa = new HashSet<Hoa>();
         }
     
         public int MaLoai { get; set; }
         public string TenLoai { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Hoa> Hoas { get; set; }
+        public virtual ICollection<Hoa> Hoa { get; set; }
     }
 }

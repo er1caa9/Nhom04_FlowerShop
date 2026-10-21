@@ -59,7 +59,17 @@
           <Property Name="MaLoai" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="TenLoai" Type="nvarchar" MaxLength="100" Nullable="false" />
         </EntityType>
-        <Association Name="FK__ChiTietDo__MaHoa__59063A47">
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <Association Name="FK__ChiTietDo__MaHoa__45F365D3">
           <End Role="Hoa" Type="Self.Hoa" Multiplicity="1" />
           <End Role="ChiTietDonHang" Type="Self.ChiTietDonHang" Multiplicity="*" />
           <ReferentialConstraint>
@@ -71,7 +81,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__ChiTietDon__MaDH__5812160E">
+        <Association Name="FK__ChiTietDon__MaDH__44FF419A">
           <End Role="DonHang" Type="Self.DonHang" Multiplicity="1" />
           <End Role="ChiTietDonHang" Type="Self.ChiTietDonHang" Multiplicity="*" />
           <ReferentialConstraint>
@@ -83,7 +93,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__DonHang__MaKH__534D60F1">
+        <Association Name="FK__DonHang__MaKH__403A8C7D">
           <End Role="KhachHang" Type="Self.KhachHang" Multiplicity="1" />
           <End Role="DonHang" Type="Self.DonHang" Multiplicity="*" />
           <ReferentialConstraint>
@@ -95,7 +105,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__Hoa__MaLoai__4CA06362">
+        <Association Name="FK__Hoa__MaLoai__398D8EEE">
           <End Role="LoaiHoa" Type="Self.LoaiHoa" Multiplicity="1" />
           <End Role="Hoa" Type="Self.Hoa" Multiplicity="*" />
           <ReferentialConstraint>
@@ -113,19 +123,20 @@
           <EntitySet Name="Hoa" EntityType="Self.Hoa" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="KhachHang" EntityType="Self.KhachHang" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LoaiHoa" EntityType="Self.LoaiHoa" Schema="dbo" store:Type="Tables" />
-          <AssociationSet Name="FK__ChiTietDo__MaHoa__59063A47" Association="Self.FK__ChiTietDo__MaHoa__59063A47">
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__ChiTietDo__MaHoa__45F365D3" Association="Self.FK__ChiTietDo__MaHoa__45F365D3">
             <End Role="Hoa" EntitySet="Hoa" />
             <End Role="ChiTietDonHang" EntitySet="ChiTietDonHang" />
           </AssociationSet>
-          <AssociationSet Name="FK__ChiTietDon__MaDH__5812160E" Association="Self.FK__ChiTietDon__MaDH__5812160E">
+          <AssociationSet Name="FK__ChiTietDon__MaDH__44FF419A" Association="Self.FK__ChiTietDon__MaDH__44FF419A">
             <End Role="DonHang" EntitySet="DonHang" />
             <End Role="ChiTietDonHang" EntitySet="ChiTietDonHang" />
           </AssociationSet>
-          <AssociationSet Name="FK__DonHang__MaKH__534D60F1" Association="Self.FK__DonHang__MaKH__534D60F1">
+          <AssociationSet Name="FK__DonHang__MaKH__403A8C7D" Association="Self.FK__DonHang__MaKH__403A8C7D">
             <End Role="KhachHang" EntitySet="KhachHang" />
             <End Role="DonHang" EntitySet="DonHang" />
           </AssociationSet>
-          <AssociationSet Name="FK__Hoa__MaLoai__4CA06362" Association="Self.FK__Hoa__MaLoai__4CA06362">
+          <AssociationSet Name="FK__Hoa__MaLoai__398D8EEE" Association="Self.FK__Hoa__MaLoai__398D8EEE">
             <End Role="LoaiHoa" EntitySet="LoaiHoa" />
             <End Role="Hoa" EntitySet="Hoa" />
           </AssociationSet>
@@ -144,8 +155,8 @@
           <Property Name="MaHoa" Type="Int32" Nullable="false" />
           <Property Name="SoLuong" Type="Int32" Nullable="false" />
           <Property Name="DonGia" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
-          <NavigationProperty Name="Hoa" Relationship="Self.FK__ChiTietDo__MaHoa__59063A47" FromRole="ChiTietDonHang" ToRole="Hoa" />
-          <NavigationProperty Name="DonHang" Relationship="Self.FK__ChiTietDon__MaDH__5812160E" FromRole="ChiTietDonHang" ToRole="DonHang" />
+          <NavigationProperty Name="Hoa" Relationship="Self.FK__ChiTietDo__MaHoa__45F365D3" FromRole="ChiTietDonHang" ToRole="Hoa" />
+          <NavigationProperty Name="DonHang" Relationship="Self.FK__ChiTietDon__MaDH__44FF419A" FromRole="ChiTietDonHang" ToRole="DonHang" />
         </EntityType>
         <EntityType Name="DonHang">
           <Key>
@@ -160,8 +171,8 @@
           <Property Name="LoiNhan" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
           <Property Name="TrangThai" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="TongTien" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
-          <NavigationProperty Name="ChiTietDonHangs" Relationship="Self.FK__ChiTietDon__MaDH__5812160E" FromRole="DonHang" ToRole="ChiTietDonHang" />
-          <NavigationProperty Name="KhachHang" Relationship="Self.FK__DonHang__MaKH__534D60F1" FromRole="DonHang" ToRole="KhachHang" />
+          <NavigationProperty Name="ChiTietDonHang" Relationship="Self.FK__ChiTietDon__MaDH__44FF419A" FromRole="DonHang" ToRole="ChiTietDonHang" />
+          <NavigationProperty Name="KhachHang" Relationship="Self.FK__DonHang__MaKH__403A8C7D" FromRole="DonHang" ToRole="KhachHang" />
         </EntityType>
         <EntityType Name="Hoa">
           <Key>
@@ -173,8 +184,8 @@
           <Property Name="DonGia" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
           <Property Name="HinhAnh" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
           <Property Name="MaLoai" Type="Int32" Nullable="false" />
-          <NavigationProperty Name="ChiTietDonHangs" Relationship="Self.FK__ChiTietDo__MaHoa__59063A47" FromRole="Hoa" ToRole="ChiTietDonHang" />
-          <NavigationProperty Name="LoaiHoa" Relationship="Self.FK__Hoa__MaLoai__4CA06362" FromRole="Hoa" ToRole="LoaiHoa" />
+          <NavigationProperty Name="ChiTietDonHang" Relationship="Self.FK__ChiTietDo__MaHoa__45F365D3" FromRole="Hoa" ToRole="ChiTietDonHang" />
+          <NavigationProperty Name="LoaiHoa" Relationship="Self.FK__Hoa__MaLoai__398D8EEE" FromRole="Hoa" ToRole="LoaiHoa" />
         </EntityType>
         <EntityType Name="KhachHang">
           <Key>
@@ -187,7 +198,7 @@
           <Property Name="SDT" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
           <Property Name="DiaChi" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
           <Property Name="VaiTro" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
-          <NavigationProperty Name="DonHangs" Relationship="Self.FK__DonHang__MaKH__534D60F1" FromRole="KhachHang" ToRole="DonHang" />
+          <NavigationProperty Name="DonHang" Relationship="Self.FK__DonHang__MaKH__403A8C7D" FromRole="KhachHang" ToRole="DonHang" />
         </EntityType>
         <EntityType Name="LoaiHoa">
           <Key>
@@ -195,9 +206,19 @@
           </Key>
           <Property Name="MaLoai" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="TenLoai" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
-          <NavigationProperty Name="Hoas" Relationship="Self.FK__Hoa__MaLoai__4CA06362" FromRole="LoaiHoa" ToRole="Hoa" />
+          <NavigationProperty Name="Hoa" Relationship="Self.FK__Hoa__MaLoai__398D8EEE" FromRole="LoaiHoa" ToRole="Hoa" />
         </EntityType>
-        <Association Name="FK__ChiTietDo__MaHoa__59063A47">
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <Association Name="FK__ChiTietDo__MaHoa__45F365D3">
           <End Role="Hoa" Type="Self.Hoa" Multiplicity="1" />
           <End Role="ChiTietDonHang" Type="Self.ChiTietDonHang" Multiplicity="*" />
           <ReferentialConstraint>
@@ -209,7 +230,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__ChiTietDon__MaDH__5812160E">
+        <Association Name="FK__ChiTietDon__MaDH__44FF419A">
           <End Role="DonHang" Type="Self.DonHang" Multiplicity="1" />
           <End Role="ChiTietDonHang" Type="Self.ChiTietDonHang" Multiplicity="*" />
           <ReferentialConstraint>
@@ -221,7 +242,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__DonHang__MaKH__534D60F1">
+        <Association Name="FK__DonHang__MaKH__403A8C7D">
           <End Role="KhachHang" Type="Self.KhachHang" Multiplicity="1" />
           <End Role="DonHang" Type="Self.DonHang" Multiplicity="*" />
           <ReferentialConstraint>
@@ -233,7 +254,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__Hoa__MaLoai__4CA06362">
+        <Association Name="FK__Hoa__MaLoai__398D8EEE">
           <End Role="LoaiHoa" Type="Self.LoaiHoa" Multiplicity="1" />
           <End Role="Hoa" Type="Self.Hoa" Multiplicity="*" />
           <ReferentialConstraint>
@@ -245,27 +266,28 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="HoaTuoiDBEntities1" annotation:LazyLoadingEnabled="true">
-          <EntitySet Name="ChiTietDonHangs" EntityType="Self.ChiTietDonHang" />
-          <EntitySet Name="DonHangs" EntityType="Self.DonHang" />
-          <EntitySet Name="Hoas" EntityType="Self.Hoa" />
-          <EntitySet Name="KhachHangs" EntityType="Self.KhachHang" />
-          <EntitySet Name="LoaiHoas" EntityType="Self.LoaiHoa" />
-          <AssociationSet Name="FK__ChiTietDo__MaHoa__59063A47" Association="Self.FK__ChiTietDo__MaHoa__59063A47">
-            <End Role="Hoa" EntitySet="Hoas" />
-            <End Role="ChiTietDonHang" EntitySet="ChiTietDonHangs" />
+        <EntityContainer Name="HoaTuoiDBEntities2" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="ChiTietDonHang" EntityType="Self.ChiTietDonHang" />
+          <EntitySet Name="DonHang" EntityType="Self.DonHang" />
+          <EntitySet Name="Hoa" EntityType="Self.Hoa" />
+          <EntitySet Name="KhachHang" EntityType="Self.KhachHang" />
+          <EntitySet Name="LoaiHoa" EntityType="Self.LoaiHoa" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+          <AssociationSet Name="FK__ChiTietDo__MaHoa__45F365D3" Association="Self.FK__ChiTietDo__MaHoa__45F365D3">
+            <End Role="Hoa" EntitySet="Hoa" />
+            <End Role="ChiTietDonHang" EntitySet="ChiTietDonHang" />
           </AssociationSet>
-          <AssociationSet Name="FK__ChiTietDon__MaDH__5812160E" Association="Self.FK__ChiTietDon__MaDH__5812160E">
-            <End Role="DonHang" EntitySet="DonHangs" />
-            <End Role="ChiTietDonHang" EntitySet="ChiTietDonHangs" />
+          <AssociationSet Name="FK__ChiTietDon__MaDH__44FF419A" Association="Self.FK__ChiTietDon__MaDH__44FF419A">
+            <End Role="DonHang" EntitySet="DonHang" />
+            <End Role="ChiTietDonHang" EntitySet="ChiTietDonHang" />
           </AssociationSet>
-          <AssociationSet Name="FK__DonHang__MaKH__534D60F1" Association="Self.FK__DonHang__MaKH__534D60F1">
-            <End Role="KhachHang" EntitySet="KhachHangs" />
-            <End Role="DonHang" EntitySet="DonHangs" />
+          <AssociationSet Name="FK__DonHang__MaKH__403A8C7D" Association="Self.FK__DonHang__MaKH__403A8C7D">
+            <End Role="KhachHang" EntitySet="KhachHang" />
+            <End Role="DonHang" EntitySet="DonHang" />
           </AssociationSet>
-          <AssociationSet Name="FK__Hoa__MaLoai__4CA06362" Association="Self.FK__Hoa__MaLoai__4CA06362">
-            <End Role="LoaiHoa" EntitySet="LoaiHoas" />
-            <End Role="Hoa" EntitySet="Hoas" />
+          <AssociationSet Name="FK__Hoa__MaLoai__398D8EEE" Association="Self.FK__Hoa__MaLoai__398D8EEE">
+            <End Role="LoaiHoa" EntitySet="LoaiHoa" />
+            <End Role="Hoa" EntitySet="Hoa" />
           </AssociationSet>
         </EntityContainer>
       </Schema>
@@ -273,8 +295,8 @@
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-        <EntityContainerMapping StorageEntityContainer="HoaTuoiDBModelStoreContainer" CdmEntityContainer="HoaTuoiDBEntities1">
-          <EntitySetMapping Name="ChiTietDonHangs">
+        <EntityContainerMapping StorageEntityContainer="HoaTuoiDBModelStoreContainer" CdmEntityContainer="HoaTuoiDBEntities2">
+          <EntitySetMapping Name="ChiTietDonHang">
             <EntityTypeMapping TypeName="HoaTuoiDBModel.ChiTietDonHang">
               <MappingFragment StoreEntitySet="ChiTietDonHang">
                 <ScalarProperty Name="MaDH" ColumnName="MaDH" />
@@ -284,7 +306,7 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="DonHangs">
+          <EntitySetMapping Name="DonHang">
             <EntityTypeMapping TypeName="HoaTuoiDBModel.DonHang">
               <MappingFragment StoreEntitySet="DonHang">
                 <ScalarProperty Name="MaDH" ColumnName="MaDH" />
@@ -299,7 +321,7 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="Hoas">
+          <EntitySetMapping Name="Hoa">
             <EntityTypeMapping TypeName="HoaTuoiDBModel.Hoa">
               <MappingFragment StoreEntitySet="Hoa">
                 <ScalarProperty Name="MaHoa" ColumnName="MaHoa" />
@@ -311,7 +333,7 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="KhachHangs">
+          <EntitySetMapping Name="KhachHang">
             <EntityTypeMapping TypeName="HoaTuoiDBModel.KhachHang">
               <MappingFragment StoreEntitySet="KhachHang">
                 <ScalarProperty Name="MaKH" ColumnName="MaKH" />
@@ -324,11 +346,22 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="LoaiHoas">
+          <EntitySetMapping Name="LoaiHoa">
             <EntityTypeMapping TypeName="HoaTuoiDBModel.LoaiHoa">
               <MappingFragment StoreEntitySet="LoaiHoa">
                 <ScalarProperty Name="MaLoai" ColumnName="MaLoai" />
                 <ScalarProperty Name="TenLoai" ColumnName="TenLoai" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="HoaTuoiDBModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -346,7 +379,7 @@
     <Options>
       <DesignerInfoPropertySet>
         <DesignerProperty Name="ValidateOnBuild" Value="true" />
-        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
         <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
         <DesignerProperty Name="UseLegacyProvider" Value="false" />
         <DesignerProperty Name="CodeGenerationStrategy" Value="None" />

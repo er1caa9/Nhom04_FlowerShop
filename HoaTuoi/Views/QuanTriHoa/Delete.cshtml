@@ -1,0 +1,58 @@
+﻿
+@model HoaTuoi.Models.Hoa
+
+@{
+    ViewBag.Title = "Xóa hoa";
+}
+
+<div class="container mt-4">
+    <h2>Xóa hoa</h2>
+
+    <div class="alert alert-warning mt-3">
+        Bạn có chắc chắn muốn xóa hoa này không?
+    </div>
+
+    <div class="card" style="max-width: 650px;">
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-4">Mã hoa</dt>
+                <dd class="col-sm-8">@Model.MaHoa</dd>
+
+                <dt class="col-sm-4">Tên hoa</dt>
+                <dd class="col-sm-8">@Model.TenHoa</dd>
+
+                <dt class="col-sm-4">Mô tả</dt>
+                <dd class="col-sm-8">
+                    @(string.IsNullOrWhiteSpace(Model.MoTa)
+                        ? "Chưa có mô tả"
+                        : Model.MoTa)
+                </dd>
+
+                <dt class="col-sm-4">Đơn giá</dt>
+                <dd class="col-sm-8">
+                    @string.Format("{0:N0} đ", Model.DonGia)
+                </dd>
+
+                <dt class="col-sm-4">Hình ảnh</dt>
+                <dd class="col-sm-8">@Model.HinhAnh</dd>
+
+                <dt class="col-sm-4">Mã loại hoa</dt>
+                <dd class="col-sm-8">@Model.MaLoai</dd>
+            </dl>
+
+            @using (Html.BeginForm("Delete", "QuanTriHoa",
+                new { id = Model.MaHoa }, FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+                <button type="submit" class="btn btn-danger"
+                        onclick="return confirm('Bạn chắc chắn muốn xóa hoa này?');">
+                    Xác nhận xóa
+                </button>
+
+                @Html.ActionLink("Hủy", "Index", "QuanTriHoa",
+                    null, new { @class = "btn btn-secondary ms-2" })
+            }
+        </div>
+    </div>
+</div>
