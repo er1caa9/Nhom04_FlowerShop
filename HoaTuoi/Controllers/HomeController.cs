@@ -15,7 +15,7 @@ namespace HoaTuoi.Controllers
         {
             ViewBag.Title = "Trang chủ";
             // 8 hoa mới nhất
-            var ds = db.Hoas.OrderByDescending(h => h.MaHoa).Take(8).ToList();
+            var ds = db.Hoa.OrderByDescending(h => h.MaHoa).Take(8).ToList();
             return View(ds);
         }
 

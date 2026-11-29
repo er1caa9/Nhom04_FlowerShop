@@ -1,0 +1,62 @@
+﻿
+@model HoaTuoi.Models.Hoa
+
+@{
+    ViewBag.Title = "Chi tiết hoa";
+}
+
+<div class="container mt-4">
+    <h2>Chi tiết hoa</h2>
+    <hr />
+
+    <div class="card shadow-sm" style="max-width: 700px;">
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-4">Mã hoa</dt>
+                <dd class="col-sm-8">@Model.MaHoa</dd>
+
+                <dt class="col-sm-4">Tên hoa</dt>
+                <dd class="col-sm-8">@Model.TenHoa</dd>
+
+                <dt class="col-sm-4">Mô tả</dt>
+                <dd class="col-sm-8">
+                    @(string.IsNullOrWhiteSpace(Model.MoTa)
+                        ? "Chưa có mô tả"
+                        : Model.MoTa)
+                </dd>
+
+                <dt class="col-sm-4">Đơn giá</dt>
+                <dd class="col-sm-8 text-danger fw-bold">
+                    @string.Format("{0:N0} đ", Model.DonGia)
+                </dd>
+
+                <dt class="col-sm-4">Hình ảnh</dt>
+                <dd class="col-sm-8">
+                    @if (!string.IsNullOrWhiteSpace(Model.HinhAnh))
+                    {
+                        <p>@Model.HinhAnh</p>
+                        <img src="@Url.Content("~/Images/" + Model.HinhAnh)"
+                             alt="@Model.TenHoa"
+                             style="max-width:250px; max-height:250px; object-fit:contain;"
+                             onerror="this.style.display='none';" />
+                    }
+                    else
+                    {
+                        <span>Chưa có hình ảnh</span>
+                    }
+                </dd>
+
+                <dt class="col-sm-4">Mã loại hoa</dt>
+                <dd class="col-sm-8">@Model.MaLoai</dd>
+            </dl>
+
+            @Html.ActionLink("Sửa hoa", "Edit",
+                new { id = Model.MaHoa },
+                new { @class = "btn btn-primary" })
+
+            @Html.ActionLink("Quay lại danh sách", "Index",
+                null,
+                new { @class = "btn btn-secondary ms-2" })
+        </div>
+    </div>
+</div>

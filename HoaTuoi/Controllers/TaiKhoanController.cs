@@ -36,7 +36,7 @@ namespace HoaTuoi.Controllers
         {
             ViewBag.Title = "Đăng ký";
 
-            if (db.KhachHangs.Any(k => k.Email == model.Email))
+            if (db.KhachHang.Any(k => k.Email == model.Email))
                 ModelState.AddModelError("Email", "Email này đã được đăng ký");
 
             if (!ModelState.IsValid)
@@ -51,7 +51,7 @@ namespace HoaTuoi.Controllers
                 DiaChi = model.DiaChi,
                 VaiTro = "KhachHang"
             };
-            db.KhachHangs.Add(kh);
+            db.KhachHang.Add(kh);
             db.SaveChanges();
 
             TempData["ThongBao"] = "Đăng ký thành công, mời bạn đăng nhập.";
@@ -77,7 +77,7 @@ namespace HoaTuoi.Controllers
                 return View(model);
 
             string mk = BamMatKhau(model.MatKhau);
-            var kh = db.KhachHangs.FirstOrDefault(k => k.Email == model.Email && k.MatKhau == mk);
+            var kh = db.KhachHang.FirstOrDefault(k => k.Email == model.Email && k.MatKhau == mk);
 
             if (kh == null)
             {

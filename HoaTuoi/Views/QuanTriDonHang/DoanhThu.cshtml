@@ -1,0 +1,77 @@
+﻿
+@model HoaTuoi.Models.BaoCaoDoanhThuViewModel
+
+@{
+    ViewBag.Title = "Báo cáo doanh thu";
+}
+
+<h2 class="text-center">BÁO CÁO DOANH THU</h2>
+
+<hr />
+
+<div class="panel panel-success">
+    <div class="panel-heading">
+        <h4>Tổng doanh thu</h4>
+    </div>
+    <div class="panel-body">
+        <h2 class="text-success">
+            @Model.TongDoanhThu.ToString("N0") đ
+        </h2>
+        <p>Chỉ tính các đơn hàng đã giao.</p>
+    </div>
+</div>
+
+<hr />
+
+<h3>1. Doanh thu theo ngày</h3>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Ngày</th>
+            <th>Doanh thu</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.DoanhThuTheoNgay)
+        {
+            <tr>
+                <td>@item.Ngay</td>
+                <td>@item.DoanhThu.ToString("N0") đ</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<hr />
+
+<h3>2. Doanh thu theo tháng</h3>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Tháng</th>
+            <th>Năm</th>
+            <th>Doanh thu</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.DoanhThuTheoThang)
+        {
+            <tr>
+                <td>@item.Thang</td>
+                <td>@item.Nam</td>
+                <td>@item.DoanhThu.ToString("N0") đ</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p>
+    @Html.ActionLink(
+        "Quay lại danh sách đơn hàng",
+        "Index",
+        null,
+        new { @class = "btn btn-default" }
+    )
+</p>

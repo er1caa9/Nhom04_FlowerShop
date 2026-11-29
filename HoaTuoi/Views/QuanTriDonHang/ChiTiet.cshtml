@@ -1,0 +1,107 @@
+﻿
+@model HoaTuoi.Models.DonHang
+
+@{
+    ViewBag.Title = "Chi tiết đơn hàng";
+}
+
+<h2>CHI TIẾT ĐƠN HÀNG</h2>
+
+<hr />
+
+<h4>Thông tin đơn hàng</h4>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Mã đơn hàng</th>
+        <td>@Model.MaDH</td>
+    </tr>
+    <tr>
+        <th>Khách hàng</th>
+        <td>@Model.KhachHang</td>
+    </tr>
+    <tr>
+        <th>Ngày đặt</th>
+        <td>@Model.NgayDat.ToString("dd/MM/yyyy HH:mm")</td>
+    </tr>
+    <tr>
+        <th>Người nhận</th>
+        <td>@Model.TenNguoiNhan</td>
+    </tr>
+    <tr>
+        <th>Số điện thoại</th>
+        <td>@Model.SDTNguoiNhan</td>
+    </tr>
+    <tr>
+        <th>Địa chỉ giao</th>
+        <td>@Model.DiaChiGiao</td>
+    </tr>
+    <tr>
+        <th>Lời nhắn</th>
+        <td>@Model.LoiNhan</td>
+    </tr>
+    <tr>
+        <th>Trạng thái</th>
+        <td>@Model.TrangThai</td>
+    </tr>
+    <tr>
+        <th>Tổng tiền</th>
+        <td>@Model.TongTien.ToString("N0") đ</td>
+    </tr>
+</table>
+
+<h4>Danh sách hoa đã đặt</h4>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Mã hoa</th>
+            <th>Tên hoa</th>
+            <th>Số lượng</th>
+            <th>Đơn giá</th>
+            <th>Thành tiền</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var ct in Model.ChiTietDonHang)
+        {
+            <tr>
+                <td>@ct.MaHoa</td>
+                <td>@(ct.Hoa != null ? ct.Hoa.TenHoa : "")</td>
+                <td>@ct.SoLuong</td>
+                <td>@ct.DonGia.ToString("N0") đ</td>
+                <td>@((ct.SoLuong * ct.DonGia).ToString("N0")) đ</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<hr />
+
+<h4>Cập nhật trạng thái đơn hàng</h4>
+
+@using (Html.BeginForm("CapNhatTrangThai", "QuanTriDonHang",
+    new { id = Model.MaDH }, FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        <label>Chọn trạng thái mới:</label>
+
+        <select name="trangThai" class="form-control">
+            <option value="Chờ xác nhận">Chờ xác nhận</option>
+            <option value="Đang giao">Đang giao</option>
+            <option value="Đã giao">Đã giao</option>
+            <option value="Đã hủy">Đã hủy</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Cập nhật trạng thái
+    </button>
+}
+
+<p>
+    @Html.ActionLink("Quay lại danh sách", "Index",
+        null, new { @class = "btn btn-default" })
+</p>

@@ -1,0 +1,65 @@
+﻿
+@model IEnumerable<HoaTuoi.Models.Hoa>
+
+@{
+    ViewBag.Title = "Quản lý hoa";
+}
+
+<div class="container mt-4">
+    <h2>Quản lý hoa</h2>
+
+    <p>
+        @Html.ActionLink(
+            " + Thêm hoa mới",
+            "Create",
+            "QuanTriHoa",
+            null,
+            new { @class = "btn btn-success" }
+        )
+    </p>
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Mã hoa</th>
+                <th>Tên hoa</th>
+                <th>Đơn giá</th>
+                <th>Hình ảnh</th>
+                <th>Mã loại hoa</th>
+                <th>Chức năng</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var hoa in Model)
+                {
+                    <tr>
+                        <td>@hoa.MaHoa</td>
+                        <td>@hoa.TenHoa</td>
+                        <td>@string.Format("{0:N0} đ", hoa.DonGia)</td>
+                        <td>@hoa.HinhAnh</td>
+                        <td>@hoa.MaLoai</td>
+                        <td>
+                            @Html.ActionLink("Sửa", "Edit",
+                                new { id = hoa.MaHoa }) |
+                            @Html.ActionLink("Chi tiết", "Details",
+                                new { id = hoa.MaHoa }) |
+                            @Html.ActionLink("Xóa", "Delete",
+                                new { id = hoa.MaHoa })
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6" class="text-center">
+                        Chưa có dữ liệu hoa.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

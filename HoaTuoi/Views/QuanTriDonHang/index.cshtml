@@ -1,0 +1,48 @@
+﻿
+@model IEnumerable<HoaTuoi.Models.DonHang>
+
+@{
+    ViewBag.Title = "Quản lý đơn hàng";
+}
+
+<h2 class="text-center">QUẢN LÝ ĐƠN HÀNG</h2>
+
+<p>
+    Danh sách tất cả đơn hàng trong hệ thống.
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Mã đơn</th>
+            <th>Khách hàng</th>
+            <th>Ngày đặt</th>
+            <th>Người nhận</th>
+            <th>Số điện thoại</th>
+            <th>Địa chỉ giao</th>
+            <th>Trạng thái</th>
+            <th>Tổng tiền</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var dh in Model)
+        {
+            <tr>
+                <td>@dh.MaDH</td>
+                <td>@dh.MaKH</td>
+                <td>@dh.NgayDat.ToString("dd/MM/yyyy")</td>
+                <td>@dh.TenNguoiNhan</td>
+                <td>@dh.SDTNguoiNhan</td>
+                <td>@dh.DiaChiGiao</td>
+                <td>@dh.TrangThai</td>
+                <td>@dh.TongTien.ToString("N0") đ</td>
+                <td>
+                    @Html.ActionLink("Chi tiết", "ChiTiet",
+                        new { id = dh.MaDH })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
