@@ -1,0 +1,43 @@
+﻿@model IEnumerable<HoaTuoi.Models.Hoa>
+
+@{
+    var dsLoai = ViewBag.DsLoai as IEnumerable<HoaTuoi.Models.LoaiHoa>;
+    int? maLoai = ViewBag.MaLoai as int?;
+    string tuKhoa = ViewBag.TuKhoa as string;
+}
+
+<h2>Cửa hàng</h2>
+
+@if (!string.IsNullOrWhiteSpace(tuKhoa))
+{
+    <p>Kết quả tìm kiếm cho: <b>@tuKhoa</b></p>
+}
+
+<p>
+    <a href="@Url.Action("Index", "Hoa")" style="@(maLoai == null ? "font-weight:bold" : "")">Tất cả</a>
+    @foreach (var loai in dsLoai)
+    {
+        <span> | </span>
+        <a href="@Url.Action("Index", "Hoa", new { maLoai = loai.MaLoai, tuKhoa = tuKhoa })"
+           style="@(maLoai == loai.MaLoai ? "font-weight:bold" : "")">@loai.TenLoai</a>
+    }
+</p>
+
+@if (!Model.Any())
+{
+    <p>Không tìm thấy hoa phù hợp.</p>
+}
+
+<div class="grid-hoa">
+    @foreach (var item in Model)
+    {
+        <div class="card-hoa">
+            <img src="~/Content/Images/@item.HinhAnh" alt="@item.TenHoa" />
+            <div class="info">
+                <div>@item.TenHoa</div>
+                <div class="gia">@item.DonGia.ToString("N0") đ</div>
+                <a href="@Url.Action("Details", "Hoa", new { id = item.MaHoa })">Xem chi tiết</a>
+            </div>
+        </div>
+    }
+</div>

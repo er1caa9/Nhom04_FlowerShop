@@ -1,0 +1,55 @@
+﻿@model HoaTuoi.Models.DatHangViewModel
+
+@{
+    var gio = ViewBag.Gio as IEnumerable<HoaTuoi.Models.GioHangItem>;
+}
+
+<div class="form-box">
+    <h2>Đặt hàng</h2>
+
+    <p><b>Đơn hàng của bạn:</b></p>
+    <ul>
+        @foreach (var item in gio)
+        {
+            <li>@item.TenHoa &times; @item.SoLuong = @item.ThanhTien.ToString("N0") đ</li>
+        }
+    </ul>
+    <p><b>Tổng cộng: @gio.Sum(x => x.ThanhTien).ToString("N0") đ</b></p>
+
+    @using (Html.BeginForm("DatHang", "DonHang", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true)
+
+        <div class="field">
+            @Html.LabelFor(m => m.TenNguoiNhan)
+            @Html.TextBoxFor(m => m.TenNguoiNhan)
+            @Html.ValidationMessageFor(m => m.TenNguoiNhan)
+        </div>
+
+        <div class="field">
+            @Html.LabelFor(m => m.SDTNguoiNhan)
+            @Html.TextBoxFor(m => m.SDTNguoiNhan)
+            @Html.ValidationMessageFor(m => m.SDTNguoiNhan)
+        </div>
+
+        <div class="field">
+            @Html.LabelFor(m => m.DiaChiGiao)
+            @Html.TextBoxFor(m => m.DiaChiGiao)
+            @Html.ValidationMessageFor(m => m.DiaChiGiao)
+        </div>
+
+        <div class="field">
+            @Html.LabelFor(m => m.LoiNhan)
+            @Html.TextAreaFor(m => m.LoiNhan, new { rows = 3 })
+            @Html.ValidationMessageFor(m => m.LoiNhan)
+        </div>
+
+        <button type="submit" class="btn">Xác nhận đặt hàng</button>
+        <a href="@Url.Action("Index", "GioHang")">Quay lại giỏ hàng</a>
+    }
+</div>
+
+@section scripts {
+    @Scripts.Render("~/bundles/jquery", "~/bundles/jqueryval")
+}
