@@ -1,0 +1,37 @@
+﻿@model IEnumerable<HoaTuoi.Models.DonHang>
+
+<h2>Đơn hàng của tôi</h2>
+
+@if (!Model.Any())
+{
+    <p>Bạn chưa có đơn hàng nào.</p>
+    <a class="btn" href="@Url.Action("Index", "Hoa")">Mua hoa ngay</a>
+}
+else
+{
+    <table class="bang">
+        <thead>
+            <tr>
+                <th>Mã đơn</th>
+                <th>Ngày đặt</th>
+                <th>Người nhận</th>
+                <th>Trạng thái</th>
+                <th>Tổng tiền</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var dh in Model)
+            {
+                <tr>
+                    <td>#@dh.MaDH</td>
+                    <td>@dh.NgayDat.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@dh.TenNguoiNhan</td>
+                    <td>@dh.TrangThai</td>
+                    <td>@dh.TongTien.ToString("N0") đ</td>
+                    <td><a href="@Url.Action("ChiTiet", "DonHang", new { id = dh.MaDH })">Chi tiết</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

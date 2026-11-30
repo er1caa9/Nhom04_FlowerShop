@@ -1,0 +1,23 @@
+﻿@model HoaTuoi.Models.Hoa
+
+<div style="display:flex; gap:24px; flex-wrap:wrap;">
+    <img src="~/Content/Images/@Model.HinhAnh" alt="@Model.TenHoa" style="max-width:360px; width:100%; border-radius:8px;" />
+
+    <div>
+        <h2>@Model.TenHoa</h2>
+        <p>Loại: @Model.LoaiHoa.TenLoai</p>
+        <p class="gia" style="font-size:1.4em; font-weight:bold;">@Model.DonGia.ToString("N0") đ</p>
+        <p>@Model.MoTa</p>
+
+        @using (Html.BeginForm("Them", "GioHang", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            @Html.Hidden("id", Model.MaHoa)
+            <label>Số lượng:</label>
+            <input type="number" name="soLuong" value="1" min="1" max="99" style="width:70px;" />
+            <button type="submit" class="btn">Thêm vào giỏ</button>
+        }
+
+        <p><a href="@Url.Action("Index", "Hoa")">&larr; Quay lại cửa hàng</a></p>
+    </div>
+</div>
