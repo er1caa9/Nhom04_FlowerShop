@@ -4,8 +4,10 @@
 
 @if (!Model.Any())
 {
-    <p>Bạn chưa có đơn hàng nào.</p>
-    <a class="btn" href="@Url.Action("Index", "Hoa")">Mua hoa ngay</a>
+    <div class="trong">
+        <p>Bạn chưa có đơn hàng nào.</p>
+        <a class="btn" href="@Url.Action("Index", "Hoa")">Mua hoa ngay</a>
+    </div>
 }
 else
 {
@@ -16,20 +18,23 @@ else
                 <th>Ngày đặt</th>
                 <th>Người nhận</th>
                 <th>Trạng thái</th>
-                <th>Tổng tiền</th>
+                <th class="so">Tổng tiền</th>
                 <th></th>
             </tr>
         </thead>
         <tbody>
             @foreach (var dh in Model)
             {
+                string tt = dh.TrangThai == "Đã giao" ? "tt-xong"
+                          : dh.TrangThai == "Đang giao" ? "tt-giao"
+                          : dh.TrangThai == "Đã hủy" ? "tt-huy" : "tt-cho";
                 <tr>
-                    <td>#@dh.MaDH</td>
+                    <td><b>#@dh.MaDH</b></td>
                     <td>@dh.NgayDat.ToString("dd/MM/yyyy HH:mm")</td>
                     <td>@dh.TenNguoiNhan</td>
-                    <td>@dh.TrangThai</td>
-                    <td>@dh.TongTien.ToString("N0") đ</td>
-                    <td><a href="@Url.Action("ChiTiet", "DonHang", new { id = dh.MaDH })">Chi tiết</a></td>
+                    <td><span class="tt @tt">@dh.TrangThai</span></td>
+                    <td class="so">@dh.TongTien.ToString("N0") đ</td>
+                    <td class="so"><a href="@Url.Action("ChiTiet", "DonHang", new { id = dh.MaDH })">Chi tiết</a></td>
                 </tr>
             }
         </tbody>

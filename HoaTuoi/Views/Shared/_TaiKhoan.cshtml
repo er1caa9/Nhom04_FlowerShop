@@ -17,10 +17,6 @@
     @if (ten != null)
     {
         <span class="hello">Chào, @ten</span>
-        if (laAdmin)
-        {
-            <a href="@Url.Action("Index", "QuanTriHoa")">Quản trị</a>
-        }
         <a href="@Url.Action("DangXuat", "TaiKhoan")">Thoát</a>
     }
     else

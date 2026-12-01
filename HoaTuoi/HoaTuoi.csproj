@@ -165,6 +165,7 @@
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\HoaDto.cs" />
+    <Compile Include="Models\HoaMetadata.cs" />
     <Compile Include="Models\KhachHang.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -193,6 +194,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Content\admin.css" />
     <Content Include="Content\bootstrap-grid.css" />
     <Content Include="Content\bootstrap-grid.min.css" />
     <Content Include="Content\bootstrap-grid.rtl.css" />
@@ -209,6 +211,7 @@
     <Content Include="Content\bootstrap.min.css" />
     <Content Include="Content\bootstrap.rtl.css" />
     <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\hieu-ung.css" />
     <Content Include="Content\hoa.css" />
     <Content Include="Content\Images\hong-phan.jpg" />
     <Content Include="Content\Images\huong-duong-mix.jpg" />
@@ -244,6 +247,7 @@
       <DependentUpon>Model1.edmx</DependentUpon>
     </Content>
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
+    <Content Include="Scripts\hieu-ung.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />
     <Content Include="Scripts\jquery-3.7.0.min.js" />
     <Content Include="Scripts\jquery-3.7.0.slim.js" />
@@ -264,14 +268,10 @@
     <Content Include="Views\Web.config" />
     <Content Include="Views\_ViewStart.cshtml" />
     <Content Include="Views\Shared\Error.cshtml" />
-    <Content Include="Views\Shared\_Layout.cshtml" />
     <Content Include="Views\Home\About.cshtml" />
     <Content Include="Views\Home\Contact.cshtml" />
-    <Content Include="Views\Home\Index.cshtml" />
     <Content Include="Views\TaiKhoan\DangKy.cshtml" />
     <Content Include="Views\TaiKhoan\DangNhap.cshtml" />
-    <Content Include="Views\Shared\_Menu.cshtml" />
-    <Content Include="Views\Shared\_TaiKhoan.cshtml" />
     <Content Include="Views\LoaiHoa\Create.cshtml" />
     <Content Include="Views\LoaiHoa\Delete.cshtml" />
     <Content Include="Views\LoaiHoa\Edit.cshtml" />
@@ -282,15 +282,23 @@
     <Content Include="Views\QuanTriHoa\Details.cshtml" />
     <Content Include="Views\QuanTriHoa\Delete.cshtml" />
     <Content Include="Views\QuanTriDonHang\index.cshtml" />
-    <Content Include="Views\QuanTriDonHang\ChiTiet.cshtml" />
     <Content Include="Views\QuanTriDonHang\DoanhThu.cshtml" />
+    <Content Include="Views\GioHang\Index.cshtml" />
+    <Content Include="Views\QuanTriDonHang\ChiTiet.cshtml" />
+    <Content Include="Views\QuanTriHoa\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\_AdminLayout.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Shared\_Menu.cshtml" />
+    <Content Include="Views\Shared\_TaiKhoan.cshtml" />
     <Content Include="Views\DonHang\CamOn.cshtml" />
     <Content Include="Views\DonHang\ChiTiet.cshtml" />
     <Content Include="Views\DonHang\DatHang.cshtml" />
     <Content Include="Views\DonHang\LichSu.cshtml" />
-    <Content Include="Views\GioHang\Index.cshtml" />
-    <Content Include="Views\Hoa\Index.cshtml" />
     <Content Include="Views\Hoa\Details.cshtml" />
+    <Content Include="Views\Hoa\Index.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\LoaiHoa\_ViewStart.cshtml" />
+    <Content Include="Views\QuanTriDonHang\_ViewStart.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
