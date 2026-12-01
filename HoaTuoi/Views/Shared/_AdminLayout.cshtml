@@ -1,0 +1,78 @@
+﻿@{
+    string ctrl = ViewContext.RouteData.Values["controller"].ToString();
+    string act = ViewContext.RouteData.Values["action"].ToString();
+    string ten = Session["TenKH"] as string;
+    bool laDoanhThu = ctrl == "QuanTriDonHang" && act == "DoanhThu";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title - Quản trị Hoa Tươi Ban Mai</title>
+    <link href="~/Content/hoa.css" rel="stylesheet" />
+    <link href="~/Content/admin.css" rel="stylesheet" />
+    @RenderSection("styles", required: false)
+</head>
+<body class="admin">
+    <aside class="admin-side">
+        <a class="admin-brand" href="@Url.Action("Index", "QuanTriDonHang")">
+            ✿ Hoa Tươi Ban Mai
+            <small>Trang quản trị</small>
+        </a>
+
+        <nav class="admin-nav">
+            <div class="admin-nhom">Bán hàng</div>
+            <a href="@Url.Action("Index", "QuanTriDonHang")" class="@(ctrl == "QuanTriDonHang" && !laDoanhThu ? "active" : "")">
+                <span class="bieu-tuong">📦</span> Quản lý đơn hàng
+            </a>
+            <a href="@Url.Action("DoanhThu", "QuanTriDonHang")" class="@(laDoanhThu ? "active" : "")">
+                <span class="bieu-tuong">💰</span> Báo cáo doanh thu
+            </a>
+
+            <div class="admin-nhom">Sản phẩm</div>
+            <a href="@Url.Action("Index", "QuanTriHoa")" class="@(ctrl == "QuanTriHoa" ? "active" : "")">
+                <span class="bieu-tuong">🌸</span> Quản lý hoa
+            </a>
+            <a href="@Url.Action("Index", "LoaiHoa")" class="@(ctrl == "LoaiHoa" ? "active" : "")">
+                <span class="bieu-tuong">🏷️</span> Loại hoa
+            </a>
+        </nav>
+
+        <div class="admin-chan admin-nav">
+            <a href="@Url.Action("Index", "Home")"><span class="bieu-tuong">🏠</span> Về trang web</a>
+            <a href="@Url.Action("DangXuat", "TaiKhoan")"><span class="bieu-tuong">🚪</span> Đăng xuất</a>
+        </div>
+    </aside>
+
+    <div class="admin-main">
+        <header class="admin-top">
+            <div class="tieu-de">@ViewBag.Title</div>
+            <div class="nguoi-dung">
+                <span>Xin chào, @ten</span>
+            </div>
+        </header>
+
+        <main class="admin-content">
+            @RenderBody()
+        </main>
+    </div>
+
+    @RenderSection("scripts", required: false)
+
+    <script>
+        // Tô màu trạng thái đơn hàng + giữ số tiền trên một dòng
+        (function () {
+            var map = { "Chờ duyệt": "tt-cho", "Đang giao": "tt-giao", "Đã giao": "tt-xong", "Đã hủy": "tt-huy" };
+            var cells = document.querySelectorAll("td");
+            for (var i = 0; i < cells.length; i++) {
+                var t = cells[i].textContent.trim();
+                if (/^[\d.,]+\s*đ$/.test(t)) { cells[i].style.whiteSpace = "nowrap"; }   // số tiền không xuống dòng
+                if (map[t] && cells[i].children.length === 0) {
+                    cells[i].innerHTML = '<span class="tt ' + map[t] + '">' + t + '</span>';
+                }
+            }
+        })();
+    </script>
+</body>
+</html>

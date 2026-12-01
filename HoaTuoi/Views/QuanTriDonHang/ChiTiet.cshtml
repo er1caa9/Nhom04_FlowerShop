@@ -18,7 +18,7 @@
     </tr>
     <tr>
         <th>Khách hàng</th>
-        <td>@Model.KhachHang</td>
+        <td>@(Model.KhachHang != null ? Model.KhachHang.TenKH : "")</td>
     </tr>
     <tr>
         <th>Ngày đặt</th>
@@ -88,12 +88,7 @@
     <div class="form-group">
         <label>Chọn trạng thái mới:</label>
 
-        <select name="trangThai" class="form-control">
-            <option value="Chờ xác nhận">Chờ xác nhận</option>
-            <option value="Đang giao">Đang giao</option>
-            <option value="Đã giao">Đã giao</option>
-            <option value="Đã hủy">Đã hủy</option>
-        </select>
+        @Html.DropDownList("trangThai", (SelectList)ViewBag.DsTrangThai, new { @class = "form-control" })
     </div>
 
     <button type="submit" class="btn btn-primary">

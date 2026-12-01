@@ -1,23 +1,36 @@
 ﻿@model HoaTuoi.Models.DonHang
 
+@{
+    string tt = Model.TrangThai == "Đã giao" ? "tt-xong"
+              : Model.TrangThai == "Đang giao" ? "tt-giao"
+              : Model.TrangThai == "Đã hủy" ? "tt-huy" : "tt-cho";
+}
+
 <h2>Đơn hàng #@Model.MaDH</h2>
 
-<p>Ngày đặt: @Model.NgayDat.ToString("dd/MM/yyyy HH:mm")</p>
-<p>Trạng thái: <b>@Model.TrangThai</b></p>
-<p>Người nhận: @Model.TenNguoiNhan - @Model.SDTNguoiNhan</p>
-<p>Địa chỉ giao: @Model.DiaChiGiao</p>
-@if (!string.IsNullOrEmpty(Model.LoiNhan))
-{
-    <p>Lời nhắn: @Model.LoiNhan</p>
-}
+<dl class="thong-tin-don">
+    <dt>Ngày đặt</dt>
+    <dd>@Model.NgayDat.ToString("dd/MM/yyyy HH:mm")</dd>
+    <dt>Trạng thái</dt>
+    <dd><span class="tt @tt">@Model.TrangThai</span></dd>
+    <dt>Người nhận</dt>
+    <dd>@Model.TenNguoiNhan - @Model.SDTNguoiNhan</dd>
+    <dt>Địa chỉ giao</dt>
+    <dd>@Model.DiaChiGiao</dd>
+    @if (!string.IsNullOrEmpty(Model.LoiNhan))
+    {
+        <dt>Lời nhắn</dt>
+        <dd>@Model.LoiNhan</dd>
+    }
+</dl>
 
 <table class="bang">
     <thead>
         <tr>
             <th>Hoa</th>
-            <th>Đơn giá</th>
-            <th>Số lượng</th>
-            <th>Thành tiền</th>
+            <th class="so">Đơn giá</th>
+            <th class="so">Số lượng</th>
+            <th class="so">Thành tiền</th>
         </tr>
     </thead>
     <tbody>
@@ -25,18 +38,20 @@
         {
             <tr>
                 <td>@ct.Hoa.TenHoa</td>
-                <td>@ct.DonGia.ToString("N0") đ</td>
-                <td>@ct.SoLuong</td>
-                <td>@((ct.DonGia * ct.SoLuong).ToString("N0")) đ</td>
+                <td class="so">@ct.DonGia.ToString("N0") đ</td>
+                <td class="so">@ct.SoLuong</td>
+                <td class="so">@((ct.DonGia * ct.SoLuong).ToString("N0")) đ</td>
             </tr>
         }
     </tbody>
     <tfoot>
         <tr>
-            <td colspan="3" style="text-align:right;"><b>Tổng cộng:</b></td>
-            <td><b>@Model.TongTien.ToString("N0") đ</b></td>
+            <td colspan="3" class="so"><b>Tổng cộng:</b></td>
+            <td class="so"><b>@Model.TongTien.ToString("N0") đ</b></td>
         </tr>
     </tfoot>
 </table>
 
-<p><a href="@Url.Action("LichSu", "DonHang")">&larr; Quay lại đơn hàng của tôi</a></p>
+<div class="hanh-dong">
+    <a href="@Url.Action("LichSu", "DonHang")">← Quay lại đơn hàng của tôi</a>
+</div>

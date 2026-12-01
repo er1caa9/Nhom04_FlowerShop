@@ -10,22 +10,24 @@
 
 @if (!string.IsNullOrWhiteSpace(tuKhoa))
 {
-    <p>Kết quả tìm kiếm cho: <b>@tuKhoa</b></p>
+    <p class="ket-qua">Kết quả tìm kiếm cho <b>@tuKhoa</b>: @Model.Count() sản phẩm</p>
 }
 
-<p>
-    <a href="@Url.Action("Index", "Hoa")" style="@(maLoai == null ? "font-weight:bold" : "")">Tất cả</a>
+<div class="thanh-loc">
+    <a class="chip @(maLoai == null ? "active" : "")" href="@Url.Action("Index", "Hoa", new { tuKhoa = tuKhoa })">Tất cả</a>
     @foreach (var loai in dsLoai)
     {
-        <span> | </span>
-        <a href="@Url.Action("Index", "Hoa", new { maLoai = loai.MaLoai, tuKhoa = tuKhoa })"
-           style="@(maLoai == loai.MaLoai ? "font-weight:bold" : "")">@loai.TenLoai</a>
+        <a class="chip @(maLoai == loai.MaLoai ? "active" : "")"
+           href="@Url.Action("Index", "Hoa", new { maLoai = loai.MaLoai, tuKhoa = tuKhoa })">@loai.TenLoai</a>
     }
-</p>
+</div>
 
 @if (!Model.Any())
 {
-    <p>Không tìm thấy hoa phù hợp.</p>
+    <div class="trong">
+        <p>Không tìm thấy hoa phù hợp.</p>
+        <a class="btn btn-vien" href="@Url.Action("Index", "Hoa")">Xem tất cả hoa</a>
+    </div>
 }
 
 <div class="grid-hoa">

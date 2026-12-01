@@ -1,12 +1,8 @@
 ﻿@{
     string ctrl = ViewContext.RouteData.Values["controller"].ToString();
     string act = ViewContext.RouteData.Values["action"].ToString();
-}
-@if (Session["MaKH"] != null)
-{
-    <li class="@(ctrl == "DonHang" ? "active" : "")">
-        @Html.ActionLink("Đơn hàng của tôi", "LichSu", "DonHang")
-    </li>
+    bool daDangNhap = Session["MaKH"] != null;
+    bool laAdmin = (Session["VaiTro"] as string) == "Admin";
 }
 <ul class="menu">
     <li class="@(ctrl == "Home" && act == "Index" ? "active" : "")">
@@ -21,6 +17,16 @@
     <li class="@(ctrl == "Home" && act == "Contact" ? "active" : "")">
         @Html.ActionLink("Liên hệ", "Contact", "Home")
     </li>
+    @if (daDangNhap)
+    {
+        <li class="@(ctrl == "DonHang" ? "active" : "")">
+            @Html.ActionLink("Đơn hàng của tôi", "LichSu", "DonHang")
+        </li>
+    }
+    @if (laAdmin)
+    {
+        <li>
+            @Html.ActionLink("Quản trị", "Index", "QuanTriDonHang")
+        </li>
+    }
 </ul>
-
-

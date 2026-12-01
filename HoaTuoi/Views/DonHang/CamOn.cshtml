@@ -1,10 +1,11 @@
 ﻿@model HoaTuoi.Models.DonHang
 
-<div class="form-box">
+<div class="form-box rong thanh-cong">
+    <div class="dau-tick">✓</div>
     <h2>Đặt hàng thành công!</h2>
     <p>Cảm ơn bạn đã mua hoa. Mã đơn hàng của bạn là <b>#@Model.MaDH</b>.</p>
     <p>Tổng tiền: <b>@Model.TongTien.ToString("N0") đ</b></p>
-    <p>Trạng thái: @Model.TrangThai</p>
+    <p>Trạng thái: <span class="tt tt-cho">@Model.TrangThai</span></p>
     <a class="btn" href="@Url.Action("LichSu", "DonHang")">Xem đơn hàng của tôi</a>
-    <a href="@Url.Action("Index", "Hoa")">Tiếp tục mua hoa</a>
+    <a class="btn btn-vien" href="@Url.Action("Index", "Hoa")">Tiếp tục mua hoa</a>
 </div>

@@ -1,0 +1,208 @@
+﻿/* =====================================================================
+   admin.css  -  Giao diện trang quản trị (nạp sau hoa.css)
+   Cũng làm "tương thích" các class kiểu Bootstrap mà view quản trị đang dùng
+   (table, form-control, btn-success, panel...) vì layout không nạp Bootstrap.
+   ===================================================================== */
+:root { --admin-nen: #f6f2f4; --thanh-ben: 250px; }
+
+body.admin { margin: 0; background: var(--admin-nen); }
+
+/* ---------- Khung: thanh bên + nội dung ---------- */
+.admin-side {
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    width: var(--thanh-ben);
+    display: flex;
+    flex-direction: column;
+    padding: 22px 14px;
+    color: #f1e6eb;
+    background: linear-gradient(180deg, #3a2430, #2b1a23);
+    overflow-y: auto;
+}
+.admin-brand {
+    display: block;
+    padding: 4px 10px 22px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+}
+.admin-brand:hover { text-decoration: none; color: #fff; }
+.admin-brand small { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; color: #d7b9c6; }
+
+.admin-nhom {
+    margin: 18px 10px 6px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #b99aa8;
+}
+.admin-nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    margin-bottom: 4px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #f1e6eb;
+    border-radius: 10px;
+    transition: background .2s ease, transform .2s ease;
+}
+.admin-nav a .bieu-tuong { width: 22px; text-align: center; font-size: 17px; }
+.admin-nav a:hover { background: rgba(255, 255, 255, .09); text-decoration: none; transform: translateX(3px); }
+.admin-nav a.active { background: var(--hong); color: #fff; box-shadow: 0 6px 16px rgba(214, 51, 108, .35); }
+.admin-chan { margin-top: auto; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .12); }
+
+.admin-main { margin-left: var(--thanh-ben); min-height: 100vh; }
+.admin-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 32px;
+    background: #fff;
+    border-bottom: 1px solid var(--vien);
+}
+.admin-top .tieu-de { font-size: 18px; font-weight: 700; color: #2b2b2b; }
+.admin-top .nguoi-dung { display: flex; align-items: center; gap: 16px; font-size: 14px; }
+.admin-top .nguoi-dung span { color: var(--xanh); font-weight: 600; }
+.admin-content { padding: 28px 32px 48px; animation: admFade .45s ease both; }
+@keyframes admFade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Chữ trong nội dung ---------- */
+.admin-content h2 { margin: 0 0 20px; font-size: 24px; color: #2b2b2b; }
+.admin-content h3 { margin: 28px 0 14px; font-size: 18px; color: #2b2b2b; }
+.admin-content h4 { margin: 0 0 12px; font-size: 16px; }
+.admin-content p { margin: 0 0 14px; }
+.admin-content hr { border: 0; border-top: 1px solid var(--vien); margin: 24px 0; }
+
+/* Bỏ khung .container của view cũ (đã có thanh bên lo bố cục) */
+.admin-content .container { max-width: none; margin: 0; padding: 0; }
+.mt-4 { margin-top: 0; }
+.mt-3 { margin-top: 16px; }
+.mb-3 { margin-bottom: 16px; }
+.ms-2 { margin-left: 8px; }
+
+/* ---------- Bảng ---------- */
+.table, .bang {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-bottom: 20px;
+    background: #fff;
+    border: 1px solid var(--vien);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .04);
+}
+.table th, .table td, .bang th, .bang td {
+    padding: 12px 16px;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid #f1e8ec;
+}
+.table th, .bang th { font-size: 14px; color: #5a4650; background: #fbeff3; }
+.table tr:last-child td, .table tr:last-child th, .bang tr:last-child td { border-bottom: 0; }
+.table-striped tbody tr:nth-child(even) td { background: #fdf8fa; }
+.table tbody tr:hover td, .bang tbody tr:hover td { background: #fff3f7; }
+.table th, .bang th { white-space: nowrap; }
+.table td:last-child, .bang td:last-child { white-space: nowrap; }   /* cột chức năng không xuống dòng */
+.table td a, .bang td a { font-weight: 600; }
+.table td a[href*="/Delete"], .bang td a[href*="/Delete"] { color: #c0392b; }
+.table td a[href*="/Edit"], .bang td a[href*="/Edit"] { color: #1b5fa8; }
+.text-center { text-align: center; }
+
+/* ---------- Nút ---------- */
+.admin-content .btn {
+    display: inline-block;
+    padding: 9px 18px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #fff;
+    background: var(--hong);
+    border: 1px solid var(--hong);
+    border-radius: 8px;
+    box-shadow: none;
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.admin-content .btn:hover { text-decoration: none; transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0, 0, 0, .15); opacity: 1; }
+.admin-content .btn:active { transform: none; box-shadow: none; }
+.btn-success { background: var(--xanh) !important; border-color: var(--xanh) !important; }
+.btn-danger { background: #c0392b !important; border-color: #c0392b !important; }
+.btn-primary { background: var(--hong); }
+.btn-secondary, .btn-default {
+    color: #555 !important;
+    background: #fff !important;
+    border: 1px solid #d9ccd2 !important;
+}
+.btn-secondary:hover, .btn-default:hover { background: #faf5f7 !important; }
+
+/* ---------- Form ---------- */
+.admin-content form { max-width: 680px; }
+.admin-content form .form-group, .admin-content form .field { margin-bottom: 18px; }
+.admin-content label { display: block; margin-bottom: 6px; font-weight: 600; color: #4a3a42; }
+.form-control {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    font: inherit;
+    color: #333;
+    background: #fff;
+    border: 1px solid #d9ccd2;
+    border-radius: 8px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+.form-control:focus { outline: none; border-color: var(--hong); box-shadow: 0 0 0 3px rgba(214, 51, 108, .15); }
+textarea.form-control { resize: vertical; }
+.text-muted { color: #8a7a82; font-size: 13px; }
+.text-danger, .field-validation-error { color: #c0392b; font-size: 13px; }
+.text-success { color: var(--xanh); }
+.fw-bold { font-weight: 700; }
+.admin-content .form-box { max-width: 680px; margin: 0; box-shadow: none; }
+.admin-content form .btn { margin-right: 6px; }
+
+/* ---------- Thông báo ---------- */
+.alert { padding: 12px 16px; margin-bottom: 18px; border-radius: 10px; border-left: 4px solid; animation: admFade .35s ease both; }
+.alert-warning { color: #8a6100; background: #fff6df; border-color: #f0b429; }
+.alert-danger { color: #a52a1f; background: #fdecea; border-color: #c0392b; }
+.alert-success { color: #1f7a45; background: #e5f6ec; border-color: #2f9e62; }
+.thongbao { color: #1f7a45; background: #e5f6ec; }
+.loi { color: #a52a1f; background: #fdecea; }
+
+/* ---------- Thẻ thông tin (Chi tiết / Xóa hoa) ---------- */
+.card { background: #fff; border: 1px solid var(--vien); border-radius: 14px; box-shadow: 0 2px 10px rgba(0, 0, 0, .04); }
+.card-body { padding: 22px 24px; }
+dl.row { display: grid; grid-template-columns: 170px 1fr; gap: 12px 18px; margin: 0; }
+dl.row dt { font-weight: 600; color: #6a5a62; }
+dl.row dd { margin: 0; }
+
+/* ---------- Doanh thu: ô tổng ---------- */
+.panel { margin-bottom: 8px; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 18px rgba(47, 111, 79, .15); }
+.panel-heading { padding: 14px 24px 0; color: #fff; background: linear-gradient(120deg, #2f6f4f, #3f8f66); }
+.panel-heading h4 { margin: 0; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; opacity: .9; }
+.panel-body { padding: 4px 24px 20px; color: #fff; background: linear-gradient(120deg, #2f6f4f, #3f8f66); }
+.panel-body h2 { margin: 4px 0 6px; font-size: 38px; color: #fff !important; }
+.panel-body p { margin: 0; font-size: 14px; opacity: .9; }
+
+/* ---------- Trạng thái đơn ---------- */
+.tt { display: inline-block; padding: 3px 12px; font-size: 13px; font-weight: 600; border-radius: 999px; white-space: nowrap; }
+.tt-cho  { background: #fff4d6; color: #8a6100; }
+.tt-giao { background: #e1efff; color: #1b5fa8; }
+.tt-xong { background: #e3f6ea; color: #1f7a45; }
+.tt-huy  { background: #fdecea; color: #c0392b; }
+
+/* ---------- Màn hình nhỏ: thanh bên chuyển lên trên ---------- */
+@media (max-width: 860px) {
+    .admin-side { position: static; width: auto; padding: 14px; }
+    .admin-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    .admin-nav a { margin: 0; }
+    .admin-nhom, .admin-chan { display: none; }
+    .admin-main { margin-left: 0; }
+    .admin-top, .admin-content { padding-left: 16px; padding-right: 16px; }
+    dl.row { grid-template-columns: 1fr; gap: 2px; }
+    dl.row dd { margin-bottom: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
