@@ -135,6 +135,13 @@ namespace HoaTuoi.Controllers
                 return HttpNotFound();
             }
 
+            // Hoa đã nằm trong đơn hàng thì không xóa được (tránh lỗi khóa ngoại)
+            if (db.ChiTietDonHang.Any(c => c.MaHoa == id))
+            {
+                TempData["Loi"] = "Không thể xóa \"" + hoa.TenHoa + "\" vì hoa này đã có trong đơn hàng.";
+                return RedirectToAction("Index");
+            }
+
             db.Hoa.Remove(hoa);
             db.SaveChanges();
 
