@@ -1,5 +1,95 @@
 ﻿@model HoaTuoi.Models.Hoa
 
+@{
+    // Nội dung mô tả / bảo quản theo từng loại hoa (chọn theo tên loại; không cần sửa CSDL)
+    string tenLoai = Model.LoaiHoa.TenLoai ?? "";
+    string loai = tenLoai.ToLower();
+
+    string moTaLoai;
+    string[] dacDiem;
+    string[] baoQuan;
+    string doBen;
+
+    if (loai.Contains("hồng"))
+    {
+        moTaLoai = "Hoa hồng là biểu tượng quen thuộc của tình yêu và sự trân trọng. Mỗi sắc hồng mang một ý nghĩa riêng: hồng đỏ thể hiện tình cảm nồng nàn, hồng phấn gợi sự dịu dàng và ngọt ngào.";
+        dacDiem = new[] {
+            "Phù hợp tặng người yêu, kỷ niệm ngày cưới, Valentine, 8/3, 20/10",
+            "Cánh hoa dày, hương thơm nhẹ, giữ dáng đẹp khi cắm bình",
+            "Có thể kèm thiệp và lời nhắn riêng khi đặt hàng"
+        };
+        baoQuan = new[] {
+            "Cắt chéo 2 – 3 cm phần cuống dưới vòi nước, loại bỏ lá ngập trong bình.",
+            "Cắm vào bình nước sạch, thay nước mỗi 1 – 2 ngày và cắt lại cuống một chút.",
+            "Đặt nơi thoáng mát, tránh nắng gắt, gió quạt và điều hòa thổi trực tiếp.",
+            "Tránh để gần trái cây chín vì khí ethylene làm hoa nhanh tàn."
+        };
+        doBen = "5 – 7 ngày";
+    }
+    else if (loai.Contains("hướng dương"))
+    {
+        moTaLoai = "Hướng dương luôn hướng về phía mặt trời nên tượng trưng cho niềm tin, sự lạc quan và nguồn năng lượng tích cực. Một bó hướng dương mang lại cảm giác tươi sáng, rực rỡ cho cả không gian.";
+        dacDiem = new[] {
+            "Phù hợp tặng chúc mừng tốt nghiệp, khai trương, động viên tinh thần, sinh nhật",
+            "Màu vàng rực rỡ, bông lớn, nổi bật trong mọi không gian",
+            "Một số mẫu kết hợp thêm hoa phụ tạo nên bó hoa mềm mại hơn"
+        };
+        baoQuan = new[] {
+            "Cắt chéo cuống, cắm vào bình có nhiều nước vì hướng dương hút nước rất nhanh.",
+            "Thay nước mỗi ngày, bỏ lá ngập nước để nước không bị đục.",
+            "Đặt nơi nhiều ánh sáng nhưng tránh nắng gắt chiếu trực tiếp.",
+            "Tỉa bỏ cánh hoặc lá héo để các bông còn lại giữ tươi lâu."
+        };
+        doBen = "5 – 7 ngày";
+    }
+    else if (loai.Contains("sinh nhật"))
+    {
+        moTaLoai = "Bó hoa sinh nhật được phối nhiều loài hoa và gam màu tươi vui, gửi đến người nhận niềm vui và lời chúc ấm áp.";
+        dacDiem = new[] {
+            "Phù hợp tặng sinh nhật, chúc mừng, lời cảm ơn",
+            "Hoa mix nhiều màu, kèm thiệp chúc mừng",
+            "Có thể ghi lời nhắn riêng khi đặt hàng"
+        };
+        baoQuan = new[] {
+            "Tháo giấy gói và dây buộc, cắt chéo cuống từng loại hoa trước khi cắm.",
+            "Dùng bình sạch, thay nước mỗi 1 – 2 ngày.",
+            "Đặt nơi mát, tránh nắng và gió.",
+            "Loại bỏ bông héo sớm để các bông còn lại giữ tươi lâu."
+        };
+        doBen = "4 – 7 ngày";
+    }
+    else if (loai.Contains("lan"))
+    {
+        moTaLoai = "Lan hồ điệp mang vẻ đẹp sang trọng, quý phái, tượng trưng cho sự thịnh vượng, trường tồn và lòng biết ơn. Chậu lan là món quà trang trọng, thường được chọn để biếu tặng và trang trí không gian.";
+        dacDiem = new[] {
+            "Phù hợp tặng khai trương, tân gia, mừng thọ, biếu đối tác",
+            "Hoa nở bền, cành dài cong mềm mại, dáng chậu cân đối",
+            "Đặt được ở phòng khách, bàn làm việc hoặc quầy lễ tân"
+        };
+        baoQuan = new[] {
+            "Đặt nơi có ánh sáng tán xạ, tránh nắng trực tiếp và gió điều hòa thổi thẳng.",
+            "Tưới nhẹ khoảng 1 lần mỗi tuần vào gốc, không để nước đọng trong nõn hoa.",
+            "Giữ chậu ở nhiệt độ khoảng 18 – 28°C, không đặt gần nguồn nhiệt.",
+            "Khi hoa tàn, cắt cuống phía trên mắt thứ hai để cây có thể ra hoa lại."
+        };
+        doBen = "1 – 2 tháng (tùy điều kiện chăm sóc)";
+    }
+    else
+    {
+        moTaLoai = "Mỗi bó hoa của Hoa Tươi Ban Mai được chọn lọc từ những cành hoa tươi trong ngày và gói thủ công, sẵn sàng làm món quà ý nghĩa cho người nhận.";
+        dacDiem = new[] {
+            "Hoa tươi được chọn trong ngày",
+            "Có thể kèm thiệp và lời nhắn riêng khi đặt hàng"
+        };
+        baoQuan = new[] {
+            "Cắt chéo cuống hoa và cắm vào bình nước sạch.",
+            "Thay nước mỗi 1 – 2 ngày.",
+            "Đặt nơi thoáng mát, tránh nắng gắt và gió thổi trực tiếp."
+        };
+        doBen = "5 – 7 ngày";
+    }
+}
+
 <div class="chi-tiet">
     <div class="anh">
         <img src="~/Content/Images/@Model.HinhAnh" alt="@Model.TenHoa" />
@@ -20,6 +110,58 @@
             <button type="submit" class="btn">🛒 Thêm vào giỏ</button>
         }
 
-        <a href="@Url.Action("Index", "Hoa")">← Quay lại cửa hàng</a>
+        <ul class="diem-nhan">
+            <li>🚚 Giao nhanh nội thành</li>
+            <li>🌷 Hoa tươi trong ngày</li>
+            <li>🎀 Kèm thiệp lời nhắn</li>
+        </ul>
+
+        <div class="thong-tin">
+            <details class="muc" open>
+                <summary>🌸 Về loại hoa này</summary>
+                <div class="noi-dung">
+                    <p>@moTaLoai</p>
+                    <ul>
+                        @foreach (var d in dacDiem)
+                        {
+                            <li>@d</li>
+                        }
+                    </ul>
+                </div>
+            </details>
+
+            <details class="muc" open>
+                <summary>💧 Cách bảo quản</summary>
+                <div class="noi-dung">
+                    <ol>
+                        @foreach (var b in baoQuan)
+                        {
+                            <li>@b</li>
+                        }
+                    </ol>
+                    <p class="do-ben">Độ bền trung bình: <b>@doBen</b></p>
+                </div>
+            </details>
+
+            <details class="muc">
+                <summary>📋 Chính sách của shop</summary>
+                <div class="noi-dung">
+                    <dl>
+                        <dt>Giao hàng</dt>
+                        <dd>Giao tận nơi trong nội thành TP.HCM, thường trong vài giờ sau khi đơn được xác nhận. Bạn có thể ghi ngày giờ mong muốn trong phần lời nhắn khi đặt hàng.</dd>
+                        <dt>Thanh toán</dt>
+                        <dd>Thanh toán khi nhận hàng.</dd>
+                        <dt>Đổi trả</dt>
+                        <dd>Nếu hoa héo, dập hoặc không đúng mẫu đã đặt, vui lòng báo trong vòng 24 giờ kèm hình ảnh. Shop sẽ đổi bó khác hoặc hoàn tiền. Không áp dụng khi hoa bị bảo quản sai cách.</dd>
+                        <dt>Hủy đơn</dt>
+                        <dd>Đơn chưa được duyệt (trạng thái "Chờ duyệt") có thể hủy bằng cách liên hệ shop.</dd>
+                        <dt>Hỗ trợ</dt>
+                        <dd>Mọi thắc mắc vui lòng xem trang <a href="@Url.Action("Contact", "Home")">Liên hệ</a>.</dd>
+                    </dl>
+                </div>
+            </details>
+        </div>
+
+        <p style="margin-top:22px;"><a href="@Url.Action("Index", "Hoa")">← Quay lại cửa hàng</a></p>
     </div>
 </div>
