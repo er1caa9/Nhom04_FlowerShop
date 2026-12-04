@@ -17,7 +17,7 @@ namespace HoaTuoi.Controllers
         public ActionResult Index()
         {
             var dsHoa = db.Hoa
-                          .OrderByDescending(h => h.MaHoa)
+                          .OrderBy(h => h.MaHoa)
                           .ToList();
 
             return View(dsHoa);
