@@ -191,7 +191,7 @@
     <Content Include="Content\bootstrap.rtl.min.css" />
     <Content Include="Content\hieu-ung.css" />
     <Content Include="Content\hoa.css" />
-    <Content Include="Content\Images\hong-do-20.jpg" />
+    <Content Include="Content\Images\hong-do.jpg" />
     <Content Include="Content\Images\hong-phan.jpg" />
     <Content Include="Content\Images\huong-duong-mix.jpg" />
     <Content Include="Content\Images\huong-duong.jpg" />
