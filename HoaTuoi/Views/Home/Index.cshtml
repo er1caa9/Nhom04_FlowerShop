@@ -1,26 +1,91 @@
 ﻿@model IEnumerable<HoaTuoi.Models.Hoa>
+@using HoaTuoi.Models
+@using System.Collections.Generic
+
+@{
+    var dsLoai = (List<LoaiHoa>)ViewBag.DsLoai;
+    var hoaTheoLoai = (Dictionary<int, List<Hoa>>)ViewBag.HoaTheoLoai;
+}
 
 <div class="hero">
     <h1>Hoa tươi mỗi ngày</h1>
     <p>Chọn hoa, viết lời nhắn, chúng tôi giao tận nơi.</p>
-    <a class="btn" href="@Url.Action("Index", "Hoa")">Xem cửa hàng</a>
+    <a class="btn" href="@Url.Action("Index", "Hoa")">
+        Xem cửa hàng
+    </a>
 </div>
 
-<h2>Hoa mới về</h2>
+<section class="home-section">
+    <div class="section-heading">
+        <h2>Sản phẩm nổi bật</h2>
+        <a class="xem-tat-ca"
+           href="@Url.Action("Index", "Hoa")">
+            Xem tất cả &rarr;
+        </a>
+    </div>
 
-<div class="grid-hoa">
-    @foreach (var item in Model)
-    {
-        <div class="card-hoa">
-            <img src="~/Content/Images/@item.HinhAnh" alt="@item.TenHoa" />
-            <div class="info">
-                <div>@item.TenHoa</div>
-                <div class="gia">@item.DonGia.ToString("N0") đ</div>
-                <a href="@Url.Action("Details", "Hoa", new { id = item.MaHoa })">Xem chi tiết</a>
+    <div class="grid-hoa">
+        @foreach (var item in Model)
+        {
+            <div class="card-hoa">
+                <img src="@Url.Content("~/Content/Images/" + item.HinhAnh)"
+                     alt="@item.TenHoa" />
+
+                <div class="info">
+                    <div>@item.TenHoa</div>
+                    <div class="gia">
+                        @item.DonGia.ToString("N0") đ
+                    </div>
+
+                    <a href="@Url.Action("Details", "Hoa", new { id = item.MaHoa })">
+                        Xem chi tiết
+                    </a>
+                </div>
             </div>
-        </div>
+        }
+    </div>
+</section>
+
+@foreach (var loai in dsLoai)
+{
+    if (!hoaTheoLoai.ContainsKey(loai.MaLoai))
+    {
+        continue;
     }
-</div>
+
+    <section class="home-section">
+        <div class="section-heading">
+            <h2>@loai.TenLoai</h2>
+
+            <a class="xem-tat-ca"
+               href="@Url.Action("Index", "Hoa", new { maLoai = loai.MaLoai })">
+                Xem tất cả &rarr;
+            </a>
+        </div>
+
+        <div class="grid-hoa">
+            @foreach (var item in hoaTheoLoai[loai.MaLoai])
+            {
+                <div class="card-hoa">
+                    <img src="@Url.Content("~/Content/Images/" + item.HinhAnh)"
+                         alt="@item.TenHoa" />
+
+                    <div class="info">
+                        <div>@item.TenHoa</div>
+
+                        <div class="gia">
+                            @item.DonGia.ToString("N0") đ
+                        </div>
+
+                        <a href="@Url.Action("Details", "Hoa", new { id = item.MaHoa })">
+                            Xem chi tiết
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+}
 
 <div class="uu-diem">
     <div>
@@ -28,11 +93,13 @@
         <h4>Hoa tươi mỗi ngày</h4>
         <p>Hoa được chọn mới từ sáng sớm, giữ độ tươi lâu.</p>
     </div>
+
     <div>
         <span class="icon">🎀</span>
         <h4>Gói quà tinh tế</h4>
         <p>Mỗi bó hoa được gói thủ công, kèm thiệp lời nhắn.</p>
     </div>
+
     <div>
         <span class="icon">🚚</span>
         <h4>Giao tận nơi</h4>

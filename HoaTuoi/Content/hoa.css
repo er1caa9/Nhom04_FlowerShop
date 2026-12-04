@@ -325,3 +325,97 @@ a {
     .bang tr:hover td {
         background: #fafafa;
     }
+
+.home-section {
+    margin: 40px 0;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--vien);
+}
+
+    .section-heading h2 {
+        margin: 0;
+        color: var(--hong);
+        font-size: 25px;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+.xem-tat-ca {
+    color: var(--hong);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+    .xem-tat-ca:hover {
+        color: var(--xanh);
+        text-decoration: none;
+    }
+
+.home-section .grid-hoa {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.home-section .card-hoa {
+    width: 100%;
+    min-width: 0;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+    .home-section .card-hoa:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .home-section .card-hoa img {
+        height: 250px;
+        object-fit: cover;
+    }
+
+    .home-section .card-hoa .info {
+        text-align: center;
+        padding: 15px;
+    }
+
+    .home-section .card-hoa .gia {
+        margin: 8px 0;
+    }
+
+@media (max-width: 768px) {
+    .home-section .grid-hoa {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .section-heading h2 {
+        font-size: 20px;
+    }
+
+    .home-section .card-hoa img {
+        height: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .home-section .grid-hoa {
+        gap: 10px;
+    }
+
+    .home-section .card-hoa img {
+        height: 160px;
+    }
+
+    .section-heading h2 {
+        font-size: 16px;
+    }
+}

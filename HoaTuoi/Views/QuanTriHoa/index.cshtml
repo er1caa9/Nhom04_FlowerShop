@@ -4,6 +4,9 @@
 @{
     ViewBag.Title = "Quản lý hoa";
 }
+@{ 
+    int stt = 1;
+}
 
 <div class="container mt-4">
     <h2>Quản lý hoa</h2>
@@ -39,7 +42,7 @@
                 foreach (var hoa in Model)
                 {
                     <tr>
-                        <td>@hoa.MaHoa</td>
+                        <td>@(stt++)</td>
                         <td>@hoa.TenHoa</td>
                         <td>@string.Format("{0:N0} đ", hoa.DonGia)</td>
                         <td>@hoa.HinhAnh</td>

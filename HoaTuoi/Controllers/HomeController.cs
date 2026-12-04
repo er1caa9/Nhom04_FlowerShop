@@ -1,8 +1,5 @@
 ﻿using HoaTuoi.Models;
-using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 
 namespace HoaTuoi.Controllers
@@ -14,9 +11,26 @@ namespace HoaTuoi.Controllers
         public ActionResult Index()
         {
             ViewBag.Title = "Trang chủ";
-            // 8 hoa mới nhất
-            var ds = db.Hoa.OrderByDescending(h => h.MaHoa).Take(8).ToList();
-            return View(ds);
+
+            var noiBat = db.Hoa
+                .OrderByDescending(h => h.ChiTietDonHang
+                    .Where(ct => ct.DonHang.TrangThai == "Đã giao")
+                    .Sum(ct => (int?)ct.SoLuong) ?? 0)
+                .ThenByDescending(h => h.MaHoa)
+                .Take(4)
+                .ToList();
+
+            ViewBag.DsLoai = db.LoaiHoa
+                .OrderBy(l => l.MaLoai)
+                .ToList();
+
+            ViewBag.HoaTheoLoai = db.Hoa
+                .OrderByDescending(h => h.MaHoa)
+                .ToList()
+                .GroupBy(h => h.MaLoai)
+                .ToDictionary(g => g.Key, g => g.Take(4).ToList());
+
+            return View(noiBat);
         }
 
         public ActionResult About()

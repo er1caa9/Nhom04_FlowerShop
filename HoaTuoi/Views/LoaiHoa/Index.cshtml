@@ -1,6 +1,9 @@
 ﻿@model IEnumerable<HoaTuoi.Models.LoaiHoa>
 
 <h2>Quản lý loại hoa</h2>
+@{ 
+    int stt = 1;
+}
 
 @if (TempData["ThongBao"] != null)
 {
@@ -25,7 +28,7 @@
         @foreach (var item in Model)
         {
             <tr>
-                <td>@item.MaLoai</td>
+                <td>@(stt++)</td>
                 <td>@item.TenLoai</td>
                 <td>
                     @Html.ActionLink("Sửa", "Edit", new { id = item.MaLoai }) |
