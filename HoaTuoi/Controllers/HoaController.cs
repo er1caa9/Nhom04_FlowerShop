@@ -32,6 +32,7 @@ namespace HoaTuoi.Controllers
             if (hoa == null) return HttpNotFound();
             ViewBag.Title = hoa.TenHoa;
             return View(hoa);
+
         }
 
         protected override void Dispose(bool disposing)

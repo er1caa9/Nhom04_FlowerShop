@@ -38,8 +38,12 @@ else
                         {
                             @Html.AntiForgeryToken()
                             @Html.Hidden("id", item.MaHoa)
-                            <input type="number" name="soLuong" value="@item.SoLuong" min="1" max="99" style="width:60px;" />
-                            <button type="submit">Cập nhật</button>
+                        <input type="number"
+                               name="soLuong"
+                               value="@item.SoLuong"
+                               min="1"
+                               class="so-luong-gio-hang"
+                               onchange="this.form.requestSubmit()" />
                         }
                     </td>
                     <td>@item.ThanhTien.ToString("N0") đ</td>

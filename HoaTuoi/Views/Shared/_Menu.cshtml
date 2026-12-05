@@ -1,4 +1,18 @@
-﻿@{
+﻿@using HoaTuoi.Models
+@using System.Linq
+@using System.Collections.Generic
+
+@{
+    List<LoaiHoa> menuLoai;
+
+    using (var dbMenu = new HoaTuoiDBEntities1())
+    {
+        menuLoai = dbMenu.LoaiHoa
+            .OrderBy(x => x.MaLoai)
+            .ToList();
+    }
+}
+@{
     string ctrl = ViewContext.RouteData.Values["controller"].ToString();
     string act = ViewContext.RouteData.Values["action"].ToString();
     bool daDangNhap = Session["MaKH"] != null;
@@ -8,8 +22,23 @@
     <li class="@(ctrl == "Home" && act == "Index" ? "active" : "")">
         @Html.ActionLink("Trang chủ", "Index", "Home")
     </li>
-    <li class="@(ctrl == "Hoa" ? "active" : "")">
-        @Html.ActionLink("Cửa hàng", "Index", "Hoa")
+    <li class="menu-dropdown @(ctrl == "Hoa" ? "active" : "")">
+        <a href="@Url.Action("Index", "Hoa")">
+            Cửa hàng ▾
+        </a>
+
+        <div class="menu-dropdown-content">
+            <a href="@Url.Action("Index", "Hoa")">
+                Tất cả sản phẩm
+            </a>
+            @foreach (var loai in menuLoai)
+            {
+                <a href="@Url.Action("Index", "Hoa",
+                new { maLoai = loai.MaLoai })">
+                    @loai.TenLoai
+                </a>
+            }
+        </div>
     </li>
     <li class="@(ctrl == "Home" && act == "About" ? "active" : "")">
         @Html.ActionLink("Giới thiệu", "About", "Home")
